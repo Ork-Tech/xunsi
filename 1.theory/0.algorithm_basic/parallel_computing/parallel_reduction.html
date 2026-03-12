@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html><head><title>parallel_reduction</title><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta property="og:title" content="parallel_reduction"/><meta property="og:description" content="Parallel Reduction § 参考nvidia: optimizing parallel reduction in CUDA 优化的核心问题 § Parallel reduction优化的核心之一是减小同一个warp内部的线程差异化，因此在kernel初始化时或在global memory初始化时就应将数据补齐至2的次幂且大于等于32（补0或其他相应值），在计算过程中尽量避免可能在一个warp内导致不同走向的三元操作符和条件判断生效，所有操作尽量以32个连续threads作为最小单位。 shared memory的初始化（extern关键字，传入gridSize, blockSize和sizeof(var)*smemSize）： 若动态声明shared memory，初始化时检查越界 (以下代码未检查越界) sdata[tid] = g_idata[i]; sdata[tid] = g_idata[i]+g_idata[i+blockDim."/><meta property="og:image" content="https://zhyma.github.io/static/og-image.png"/><meta property="og:width" content="1200"/><meta property="og:height" content="675"/><link rel="icon" href="../../../static/icon.png"/><meta name="description" content="Parallel Reduction § 参考nvidia: optimizing parallel reduction in CUDA 优化的核心问题 § Parallel reduction优化的核心之一是减小同一个warp内部的线程差异化，因此在kernel初始化时或在global memory初始化时就应将数据补齐至2的次幂且大于等于32（补0或其他相应值），在计算过程中尽量避免可能在一个warp内导致不同走向的三元操作符和条件判断生效，所有操作尽量以32个连续threads作为最小单位。 shared memory的初始化（extern关键字，传入gridSize, blockSize和sizeof(var)*smemSize）： 若动态声明shared memory，初始化时检查越界 (以下代码未检查越界) sdata[tid] = g_idata[i]; sdata[tid] = g_idata[i]+g_idata[i+blockDim."/><meta name="generator" content="Quartz"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link href="../../../index.css" rel="stylesheet" type="text/css" spa-preserve/><link href="https://fonts.googleapis.com/css2?family=IBM Plex Mono&amp;family=Schibsted Grotesk:wght@400;700&amp;family=Source Sans Pro:ital,wght@0,400;0,600;1,400;1,600&amp;display=swap" rel="stylesheet" type="text/css" spa-preserve/><script src="../../../prescript.js" type="application/javascript" spa-preserve></script><script type="application/javascript" spa-preserve>const fetchData = fetch(`../../../static/contentIndex.json`).then(data => data.json())</script></head><body data-slug="1.theory/0.algorithm_basic/parallel_computing/parallel_reduction"><div id="quartz-root" class="page"><div id="quartz-body"><div class="left sidebar"><h1 class="page-title"><a href="../../..">Z's learning note</a></h1><div class="spacer mobile-only"></div><div class="search"><div id="search-icon"><p>Search</p><div></div><svg tabIndex="0" aria-labelledby="title desc" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title id="title">Search</title><desc id="desc">Search</desc><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg></div><div id="search-container"><div id="search-space"><input autocomplete="off" id="search-bar" name="search" type="text" aria-label="Search for something" placeholder="Search for something"/><div id="results-container"></div></div></div></div><div class="darkmode"><input class="toggle" id="darkmode-toggle" type="checkbox" tabIndex="-1"/><label id="toggle-label-light" for="darkmode-toggle" tabIndex="-1"><svg xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" version="1.1" id="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35;" xmlSpace="preserve"><title>Light mode</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg></label><label id="toggle-label-dark" for="darkmode-toggle" tabIndex="-1"><svg xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" version="1.1" id="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background='new 0 0 100 100'" xmlSpace="preserve"><title>Dark mode</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></label></div><div class="explorer desktop-only"><button type="button" id="explorer" data-behavior="collapse" data-collapsed="collapsed" data-savestate="true" data-tree="[{&quot;path&quot;:&quot;0.paper&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;0.paper/cv&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;0.paper/cv/segmentation&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;0.paper/game_theory&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;0.paper/ground_vehicle&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;0.paper/machine_learning_general&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;0.paper/machine_learning_general/rl&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;0.paper/manipulation&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;0.paper/manipulation/deformable_object&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;0.paper/manipulation/deformable_object/deformable_linear_object&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;0.paper/manipulation/deformable_object/deformable_linear_object/dlo_quasi_static_manipulation&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;0.paper/mpc&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;0.paper/parallel_computing&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;0.paper/representation_learning&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;1.theory&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;1.theory/0.algorithm_basic&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;1.theory/0.algorithm_basic/distance&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;1.theory/0.algorithm_basic/dynamic_programming&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;1.theory/0.algorithm_basic/filter&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;1.theory/0.algorithm_basic/parallel_computing&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;1.theory/0.algorithm_basic/search&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;1.theory/computer_graphics&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;1.theory/computer_vision&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;1.theory/control&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;1.theory/learning&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;1.theory/math&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;1.theory/math/formal_method&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;1.theory/math/game_theory&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;1.theory/math/geometry&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;1.theory/math/matrix&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;1.theory/robot_basics&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;1.theory/robot_basics/0.kinematics&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;1.theory/robot_basics/1.dynamics&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;1.theory/robot_basics/tamp&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;1.theory/robot_basics/zz.handwritten&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;2.application&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;2.application/robotics&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;2.application/robotics/actual_robots&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;2.application/robotics/actual_robots/ur_robot&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;2.application/robotics/actual_robots/yumi&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;2.application/robotics/robot_hardware&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;2.application/robotics/robot_hardware/realsense&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;2.application/robotics/robot_software&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;2.application/robotics/robot_software/computer_vision&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;2.application/robotics/robot_software/computer_vision/opencv&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;2.application/robotics/robot_software/ik&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;2.application/robotics/robot_software/point_cloud&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;2.application/robotics/robot_software/ros&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;2.application/robotics/robot_software/ros/msg&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;2.application/robotics/robot_software/ros2&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;2.application/robotics/robot_software/simulator&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;2.application/robotics/robot_software/simulator/gazebo&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;2.application/source_code_analysis&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;3.hardware&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;3.hardware/3d_printing&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;3.hardware/EE&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;3.hardware/EE/mcu&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;3.hardware/EE/module&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;3.hardware/EE/module/display&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;3.hardware/mech&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;4.software&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;4.software/3d_design_tools&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;4.software/pcb_design_tools&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;4.software/programming_language&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;4.software/programming_language/cpp&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;4.software/programming_language/python&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;4.software/text_tools_paper-writing&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;4.software/text_tools_paper-writing/latex&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;4.software/unity&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;5.research_note&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;5.research_note/methodology&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;5.research_note/methodology/writing_example&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;5.research_note/methodology/wrtting4ieee&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;6.hobby&quot;,&quot;collapsed&quot;:true},{&quot;path&quot;:&quot;6.hobby/rc&quot;,&quot;collapsed&quot;:true}]"><h1>Explorer</h1><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-content"><ul class="overflow" id="explorer-ul"><li><div><div class="folder-outer open"><ul style="padding-left:0;" class="content" data-folderul><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/0.paper"><button class="folder-button"><p class="folder-title">0.paper</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/0.paper"><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/0.paper/cv"><button class="folder-button"><p class="folder-title">cv</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/0.paper/cv"><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/0.paper/cv/segmentation"><button class="folder-button"><p class="folder-title">segmentation</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/0.paper/cv/segmentation"><li><li><a href="../../../0.paper/cv/segmentation/segment_w_robot" data-for="0.paper/cv/segmentation/segment_w_robot">segment_w_robot</a></li></li><li><li><a href="../../../0.paper/cv/segmentation/segmentation_general" data-for="0.paper/cv/segmentation/segmentation_general">segmentation_general</a></li></li><li><li><a href="../../../0.paper/cv/segmentation/segmentation_semantic" data-for="0.paper/cv/segmentation/segmentation_semantic">segmentation_semantic</a></li></li></ul></div></div></li><li><li><a href="../../../0.paper/cv/deformable" data-for="0.paper/cv/deformable">deformable</a></li></li><li><li><a href="../../../0.paper/cv/dlo_detection" data-for="0.paper/cv/dlo_detection">dlo_detection</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/0.paper/game_theory"><button class="folder-button"><p class="folder-title">game_theory</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/0.paper/game_theory"><li><li><a href="../../../0.paper/game_theory/security_game" data-for="0.paper/game_theory/security_game">security_game</a></li></li><li><li><a href="../../../0.paper/game_theory/stackelberg" data-for="0.paper/game_theory/stackelberg">stackelberg</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/0.paper/ground_vehicle"><button class="folder-button"><p class="folder-title">ground_vehicle</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/0.paper/ground_vehicle"><li><li><a href="../../../0.paper/ground_vehicle/vehicle_control" data-for="0.paper/ground_vehicle/vehicle_control">vehicle_control</a></li></li><li><li><a href="../../../0.paper/ground_vehicle/vehicle_simulation" data-for="0.paper/ground_vehicle/vehicle_simulation">vehicle_simulation</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/0.paper/machine_learning_general"><button class="folder-button"><p class="folder-title">machine_learning_general</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/0.paper/machine_learning_general"><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/0.paper/machine_learning_general/rl"><button class="folder-button"><p class="folder-title">rl</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/0.paper/machine_learning_general/rl"><li><li><a href="../../../0.paper/machine_learning_general/rl/mdp_type" data-for="0.paper/machine_learning_general/rl/mdp_type">mdp_type</a></li></li><li><li><a href="../../../0.paper/machine_learning_general/rl/model_similarity" data-for="0.paper/machine_learning_general/rl/model_similarity">model_similarity</a></li></li><li><li><a href="../../../0.paper/machine_learning_general/rl/reward_shaping" data-for="0.paper/machine_learning_general/rl/reward_shaping">reward_shaping</a></li></li><li><li><a href="../../../0.paper/machine_learning_general/rl/rl_applications" data-for="0.paper/machine_learning_general/rl/rl_applications">rl_applications</a></li></li><li><li><a href="../../../0.paper/machine_learning_general/rl/rl_methods" data-for="0.paper/machine_learning_general/rl/rl_methods">rl_methods</a></li></li><li><li><a href="../../../0.paper/machine_learning_general/rl/rl_review" data-for="0.paper/machine_learning_general/rl/rl_review">rl_review</a></li></li></ul></div></div></li><li><li><a href="../../../0.paper/machine_learning_general/clustering" data-for="0.paper/machine_learning_general/clustering">clustering</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/0.paper/manipulation"><button class="folder-button"><p class="folder-title">manipulation</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/0.paper/manipulation"><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/0.paper/manipulation/deformable_object"><button class="folder-button"><p class="folder-title">deformable_object</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/0.paper/manipulation/deformable_object"><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/0.paper/manipulation/deformable_object/deformable_linear_object"><button class="folder-button"><p class="folder-title">deformable_linear_object</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/0.paper/manipulation/deformable_object/deformable_linear_object"><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/0.paper/manipulation/deformable_object/deformable_linear_object/dlo_quasi_static_manipulation"><button class="folder-button"><p class="folder-title">dlo_quasi_static_manipulation</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/0.paper/manipulation/deformable_object/deformable_linear_object/dlo_quasi_static_manipulation"><li><li><a href="../../../0.paper/manipulation/deformable_object/deformable_linear_object/dlo_quasi_static_manipulation/0.dlo_quasi_static_manipulation" data-for="0.paper/manipulation/deformable_object/deformable_linear_object/dlo_quasi_static_manipulation/0.dlo_quasi_static_manipulation">0.dlo_quasi_static_manipulation</a></li></li><li><li><a href="../../../0.paper/manipulation/deformable_object/deformable_linear_object/dlo_quasi_static_manipulation/dlo_knot" data-for="0.paper/manipulation/deformable_object/deformable_linear_object/dlo_quasi_static_manipulation/dlo_knot">dlo_knot</a></li></li><li><li><a href="../../../0.paper/manipulation/deformable_object/deformable_linear_object/dlo_quasi_static_manipulation/dlo_route" data-for="0.paper/manipulation/deformable_object/deformable_linear_object/dlo_quasi_static_manipulation/dlo_route">dlo_route</a></li></li><li><li><a href="../../../0.paper/manipulation/deformable_object/deformable_linear_object/dlo_quasi_static_manipulation/dlo_shape" data-for="0.paper/manipulation/deformable_object/deformable_linear_object/dlo_quasi_static_manipulation/dlo_shape">dlo_shape</a></li></li></ul></div></div></li><li><li><a href="../../../0.paper/manipulation/deformable_object/deformable_linear_object/0.dlo_overview" data-for="0.paper/manipulation/deformable_object/deformable_linear_object/0.dlo_overview">0.dlo_overview</a></li></li><li><li><a href="../../../0.paper/manipulation/deformable_object/deformable_linear_object/dlo_dynamic_manipulation" data-for="0.paper/manipulation/deformable_object/deformable_linear_object/dlo_dynamic_manipulation">dlo_dynamic_manipulation</a></li></li><li><li><a href="../../../0.paper/manipulation/deformable_object/deformable_linear_object/dlo_simulation" data-for="0.paper/manipulation/deformable_object/deformable_linear_object/dlo_simulation">dlo_simulation</a></li></li></ul></div></div></li><li><li><a href="../../../0.paper/manipulation/deformable_object/deformable_object" data-for="0.paper/manipulation/deformable_object/deformable_object">deformable_object</a></li></li></ul></div></div></li><li><li><a href="../../../0.paper/manipulation/collision_avoidance" data-for="0.paper/manipulation/collision_avoidance">collision_avoidance</a></li></li><li><li><a href="../../../0.paper/manipulation/grasping" data-for="0.paper/manipulation/grasping">grasping</a></li></li><li><li><a href="../../../0.paper/manipulation/interactive_perception" data-for="0.paper/manipulation/interactive_perception">interactive_perception</a></li></li><li><li><a href="../../../0.paper/manipulation/mani_w_found_model" data-for="0.paper/manipulation/mani_w_found_model">mani_w_found_model</a></li></li><li><li><a href="../../../0.paper/manipulation/mani_w_spatial_relation" data-for="0.paper/manipulation/mani_w_spatial_relation">mani_w_spatial_relation</a></li></li><li><li><a href="../../../0.paper/manipulation/manipulation" data-for="0.paper/manipulation/manipulation">manipulation</a></li></li><li><li><a href="../../../0.paper/manipulation/manipulation_overview" data-for="0.paper/manipulation/manipulation_overview">manipulation_overview</a></li></li><li><li><a href="../../../0.paper/manipulation/redundant_manipulators" data-for="0.paper/manipulation/redundant_manipulators">redundant_manipulators</a></li></li><li><li><a href="../../../0.paper/manipulation/tamp" data-for="0.paper/manipulation/tamp">tamp</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/0.paper/mpc"><button class="folder-button"><p class="folder-title">mpc</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/0.paper/mpc"><li><li><a href="../../../0.paper/mpc/MPC-application" data-for="0.paper/mpc/MPC-application">MPC application</a></li></li><li><li><a href="../../../0.paper/mpc/MPC-basic" data-for="0.paper/mpc/MPC-basic">MPC basic</a></li></li><li><li><a href="../../../0.paper/mpc/RL-&amp;-MPC" data-for="0.paper/mpc/RL-&amp;-MPC">RL &amp; MPC</a></li></li><li><li><a href="../../../0.paper/mpc/RL-&amp;-MPC-reviews" data-for="0.paper/mpc/RL-&amp;-MPC-reviews">RL &amp; MPC reviews</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/0.paper/parallel_computing"><button class="folder-button"><p class="folder-title">parallel_computing</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/0.paper/parallel_computing"><li><li><a href="../../../0.paper/parallel_computing/GPU-Performance" data-for="0.paper/parallel_computing/GPU-Performance">GPU Performance</a></li></li><li><li><a href="../../../0.paper/parallel_computing/gpu_and_dp" data-for="0.paper/parallel_computing/gpu_and_dp">gpu_and_dp</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/0.paper/representation_learning"><button class="folder-button"><p class="folder-title">representation_learning</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/0.paper/representation_learning"><li><li><a href="../../../0.paper/representation_learning/konidaris_jair2018" data-for="0.paper/representation_learning/konidaris_jair2018">konidaris_jair2018</a></li></li><li><li><a href="../../../0.paper/representation_learning/multimodal_learning" data-for="0.paper/representation_learning/multimodal_learning">multimodal_learning</a></li></li><li><li><a href="../../../0.paper/representation_learning/symbolic_learning" data-for="0.paper/representation_learning/symbolic_learning">symbolic_learning</a></li></li></ul></div></div></li><li><li><a href="../../../0.paper/interesting_robot_form" data-for="0.paper/interesting_robot_form">interesting_robot_form</a></li></li><li><li><a href="../../../0.paper/ontology" data-for="0.paper/ontology">ontology</a></li></li><li><li><a href="../../../0.paper/plan_w_preference" data-for="0.paper/plan_w_preference">plan_w_preference</a></li></li><li><li><a href="../../../0.paper/pneumatic_actuator" data-for="0.paper/pneumatic_actuator">pneumatic_actuator</a></li></li><li><li><a href="../../../0.paper/simulation" data-for="0.paper/simulation">simulation</a></li></li><li><li><a href="../../../0.paper/tactile" data-for="0.paper/tactile">tactile</a></li></li><li><li><a href="../../../0.paper/task_planning" data-for="0.paper/task_planning">task_planning</a></li></li><li><li><a href="../../../0.paper/topological_spatial_relation" data-for="0.paper/topological_spatial_relation">topological_spatial_relation</a></li></li><li><li><a href="../../../0.paper/uncategorized" data-for="0.paper/uncategorized">uncategorized</a></li></li><li><li><a href="../../../0.paper/vlm" data-for="0.paper/vlm">vlm</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/1.theory"><button class="folder-button"><p class="folder-title">1.theory</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/1.theory"><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/1.theory/0.algorithm_basic"><button class="folder-button"><p class="folder-title">0.algorithm_basic</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/1.theory/0.algorithm_basic"><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/1.theory/0.algorithm_basic/distance"><button class="folder-button"><p class="folder-title">distance</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/1.theory/0.algorithm_basic/distance"><li><li><a href="../../../1.theory/0.algorithm_basic/distance/distance" data-for="1.theory/0.algorithm_basic/distance/distance">distance</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/1.theory/0.algorithm_basic/dynamic_programming"><button class="folder-button"><p class="folder-title">dynamic_programming</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/1.theory/0.algorithm_basic/dynamic_programming"><li><li><a href="../../../1.theory/0.algorithm_basic/dynamic_programming/dynamic_programming_overview" data-for="1.theory/0.algorithm_basic/dynamic_programming/dynamic_programming_overview">dynamic_programming_overview</a></li></li><li><li><a href="../../../1.theory/0.algorithm_basic/dynamic_programming/matrix_chain_product" data-for="1.theory/0.algorithm_basic/dynamic_programming/matrix_chain_product">matrix_chain_product</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/1.theory/0.algorithm_basic/filter"><button class="folder-button"><p class="folder-title">filter</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/1.theory/0.algorithm_basic/filter"><li><li><a href="../../../1.theory/0.algorithm_basic/filter/filter_basic" data-for="1.theory/0.algorithm_basic/filter/filter_basic">filter_basic</a></li></li><li><li><a href="../../../1.theory/0.algorithm_basic/filter/kalman_filter" data-for="1.theory/0.algorithm_basic/filter/kalman_filter">kalman_filter</a></li></li><li><li><a href="../../../1.theory/0.algorithm_basic/filter/moving_average_filter" data-for="1.theory/0.algorithm_basic/filter/moving_average_filter">moving_average_filter</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/1.theory/0.algorithm_basic/parallel_computing"><button class="folder-button"><p class="folder-title">parallel_computing</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/1.theory/0.algorithm_basic/parallel_computing"><li><li><a href="../../../1.theory/0.algorithm_basic/parallel_computing/parallel_reduction" data-for="1.theory/0.algorithm_basic/parallel_computing/parallel_reduction">parallel_reduction</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/1.theory/0.algorithm_basic/search"><button class="folder-button"><p class="folder-title">search</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/1.theory/0.algorithm_basic/search"><li><li><a href="../../../1.theory/0.algorithm_basic/search/a_star_review" data-for="1.theory/0.algorithm_basic/search/a_star_review">a_star_review</a></li></li><li><li><a href="../../../1.theory/0.algorithm_basic/search/search_basic" data-for="1.theory/0.algorithm_basic/search/search_basic">search_basic</a></li></li></ul></div></div></li><li><li><a href="../../../1.theory/0.algorithm_basic/algorithm_overview" data-for="1.theory/0.algorithm_basic/algorithm_overview">algorithm_overview</a></li></li><li><li><a href="../../../1.theory/0.algorithm_basic/classifier" data-for="1.theory/0.algorithm_basic/classifier">classifier</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/1.theory/computer_graphics"><button class="folder-button"><p class="folder-title">computer_graphics</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/1.theory/computer_graphics"><li><li><a href="../../../1.theory/computer_graphics/collision_detection" data-for="1.theory/computer_graphics/collision_detection">collision_detection</a></li></li><li><li><a href="../../../1.theory/computer_graphics/collision_detection_overview" data-for="1.theory/computer_graphics/collision_detection_overview">collision_detection_overview</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/1.theory/computer_vision"><button class="folder-button"><p class="folder-title">computer_vision</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/1.theory/computer_vision"><li><li><a href="../../../1.theory/computer_vision/cv_overview" data-for="1.theory/computer_vision/cv_overview">cv_overview</a></li></li><li><li><a href="../../../1.theory/computer_vision/feature_n_slam" data-for="1.theory/computer_vision/feature_n_slam">feature_n_slam</a></li></li><li><li><a href="../../../1.theory/computer_vision/segmentation" data-for="1.theory/computer_vision/segmentation">segmentation</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/1.theory/control"><button class="folder-button"><p class="folder-title">control</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/1.theory/control"><li><li><a href="../../../1.theory/control/control_and_rl" data-for="1.theory/control/control_and_rl">control_and_rl</a></li></li><li><li><a href="../../../1.theory/control/control_basic" data-for="1.theory/control/control_basic">control_basic</a></li></li><li><li><a href="../../../1.theory/control/linear_quadratic_regulator" data-for="1.theory/control/linear_quadratic_regulator">linear_quadratic_regulator</a></li></li><li><li><a href="../../../1.theory/control/mdp" data-for="1.theory/control/mdp">mdp</a></li></li><li><li><a href="../../../1.theory/control/mpc_overview" data-for="1.theory/control/mpc_overview">mpc_overview</a></li></li><li><li><a href="../../../1.theory/control/system_identification" data-for="1.theory/control/system_identification">system_identification</a></li></li><li><li><a href="../../../1.theory/control/task-space_control" data-for="1.theory/control/task-space_control">task-space_control</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/1.theory/learning"><button class="folder-button"><p class="folder-title">learning</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/1.theory/learning"><li><li><a href="../../../1.theory/learning/0.ml_basic" data-for="1.theory/learning/0.ml_basic">0.ml_basic</a></li></li><li><li><a href="../../../1.theory/learning/large_model" data-for="1.theory/learning/large_model">large_model</a></li></li><li><li><a href="../../../1.theory/learning/rl_overview" data-for="1.theory/learning/rl_overview">rl_overview</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/1.theory/math"><button class="folder-button"><p class="folder-title">math</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/1.theory/math"><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/1.theory/math/formal_method"><button class="folder-button"><p class="folder-title">formal_method</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/1.theory/math/formal_method"><li><li><a href="../../../1.theory/math/formal_method/formal_method_overview" data-for="1.theory/math/formal_method/formal_method_overview">formal_method_overview</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/1.theory/math/game_theory"><button class="folder-button"><p class="folder-title">game_theory</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/1.theory/math/game_theory"><li><li><a href="../../../1.theory/math/game_theory/game_theory_overview" data-for="1.theory/math/game_theory/game_theory_overview">game_theory_overview</a></li></li><li><li><a href="../../../1.theory/math/game_theory/stackelberg_game" data-for="1.theory/math/game_theory/stackelberg_game">stackelberg_game</a></li></li><li><li><a href="../../../1.theory/math/game_theory/wythoff_game" data-for="1.theory/math/game_theory/wythoff_game">wythoff_game</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/1.theory/math/geometry"><button class="folder-button"><p class="folder-title">geometry</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/1.theory/math/geometry"><li><li><a href="../../../1.theory/math/geometry/2d_geometry" data-for="1.theory/math/geometry/2d_geometry">2d_geometry</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/1.theory/math/matrix"><button class="folder-button"><p class="folder-title">matrix</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/1.theory/math/matrix"><li><li><a href="../../../1.theory/math/matrix/matrix_overview" data-for="1.theory/math/matrix/matrix_overview">matrix_overview</a></li></li></ul></div></div></li><li><li><a href="../../../1.theory/math/lie_theory" data-for="1.theory/math/lie_theory">lie_theory</a></li></li><li><li><a href="../../../1.theory/math/manifold" data-for="1.theory/math/manifold">manifold</a></li></li><li><li><a href="../../../1.theory/math/math_overview" data-for="1.theory/math/math_overview">math_overview</a></li></li><li><li><a href="../../../1.theory/math/quaternions" data-for="1.theory/math/quaternions">quaternions</a></li></li><li><li><a href="../../../1.theory/math/spiral" data-for="1.theory/math/spiral">spiral</a></li></li><li><li><a href="../../../1.theory/math/statistics" data-for="1.theory/math/statistics">statistics</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/1.theory/robot_basics"><button class="folder-button"><p class="folder-title">robot_basics</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/1.theory/robot_basics"><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/1.theory/robot_basics/0.kinematics"><button class="folder-button"><p class="folder-title">0.kinematics</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/1.theory/robot_basics/0.kinematics"><li><li><a href="../../../1.theory/robot_basics/0.kinematics/coordinate" data-for="1.theory/robot_basics/0.kinematics/coordinate">coordinate</a></li></li><li><li><a href="../../../1.theory/robot_basics/0.kinematics/dh_param" data-for="1.theory/robot_basics/0.kinematics/dh_param">dh_param</a></li></li><li><li><a href="../../../1.theory/robot_basics/0.kinematics/jacobian" data-for="1.theory/robot_basics/0.kinematics/jacobian">jacobian</a></li></li><li><li><a href="../../../1.theory/robot_basics/0.kinematics/kinematics_overview" data-for="1.theory/robot_basics/0.kinematics/kinematics_overview">kinematics_overview</a></li></li><li><li><a href="../../../1.theory/robot_basics/0.kinematics/plucker_coordinates" data-for="1.theory/robot_basics/0.kinematics/plucker_coordinates">plucker_coordinates</a></li></li><li><li><a href="../../../1.theory/robot_basics/0.kinematics/poe" data-for="1.theory/robot_basics/0.kinematics/poe">poe</a></li></li><li><li><a href="../../../1.theory/robot_basics/0.kinematics/real_robot_model" data-for="1.theory/robot_basics/0.kinematics/real_robot_model">real_robot_model</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/1.theory/robot_basics/1.dynamics"><button class="folder-button"><p class="folder-title">1.dynamics</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/1.theory/robot_basics/1.dynamics"><li><li><a href="../../../1.theory/robot_basics/1.dynamics/class_1" data-for="1.theory/robot_basics/1.dynamics/class_1">class_1</a></li></li><li><li><a href="../../../1.theory/robot_basics/1.dynamics/class_2" data-for="1.theory/robot_basics/1.dynamics/class_2">class_2</a></li></li><li><li><a href="../../../1.theory/robot_basics/1.dynamics/class_3" data-for="1.theory/robot_basics/1.dynamics/class_3">class_3</a></li></li><li><li><a href="../../../1.theory/robot_basics/1.dynamics/dynamics_cheatsheet" data-for="1.theory/robot_basics/1.dynamics/dynamics_cheatsheet">dynamics_cheatsheet</a></li></li><li><li><a href="../../../1.theory/robot_basics/1.dynamics/dynamics_overview" data-for="1.theory/robot_basics/1.dynamics/dynamics_overview">dynamics_overview</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/1.theory/robot_basics/tamp"><button class="folder-button"><p class="folder-title">tamp</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/1.theory/robot_basics/tamp"><li><li><a href="../../../1.theory/robot_basics/tamp/0.tamp_overview" data-for="1.theory/robot_basics/tamp/0.tamp_overview">0.tamp_overview</a></li></li><li><li><a href="../../../1.theory/robot_basics/tamp/bimanual_mp" data-for="1.theory/robot_basics/tamp/bimanual_mp">bimanual_mp</a></li></li><li><li><a href="../../../1.theory/robot_basics/tamp/tamp_representation" data-for="1.theory/robot_basics/tamp/tamp_representation">tamp_representation</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/1.theory/robot_basics/zz.handwritten"><button class="folder-button"><p class="folder-title">zz.handwritten</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/1.theory/robot_basics/zz.handwritten"><li><li><a href="../../../1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-17-17.19.51.excalidraw" data-for="1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-17-17.19.51.excalidraw">z.Drawing 2022-01-17 17.19.51.excalidraw</a></li></li><li><li><a href="../../../1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-09.34.10.excalidraw" data-for="1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-09.34.10.excalidraw">z.Drawing 2022-01-18 09.34.10.excalidraw</a></li></li><li><li><a href="../../../1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-09.39.41.excalidraw" data-for="1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-09.39.41.excalidraw">z.Drawing 2022-01-18 09.39.41.excalidraw</a></li></li><li><li><a href="../../../1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-09.39.44.excalidraw" data-for="1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-09.39.44.excalidraw">z.Drawing 2022-01-18 09.39.44.excalidraw</a></li></li><li><li><a href="../../../1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-09.39.47.excalidraw" data-for="1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-09.39.47.excalidraw">z.Drawing 2022-01-18 09.39.47.excalidraw</a></li></li><li><li><a href="../../../1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-09.39.49.excalidraw" data-for="1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-09.39.49.excalidraw">z.Drawing 2022-01-18 09.39.49.excalidraw</a></li></li><li><li><a href="../../../1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-10.01.38.excalidraw" data-for="1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-10.01.38.excalidraw">z.Drawing 2022-01-18 10.01.38.excalidraw</a></li></li><li><li><a href="../../../1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-10.02.09.excalidraw" data-for="1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-10.02.09.excalidraw">z.Drawing 2022-01-18 10.02.09.excalidraw</a></li></li><li><li><a href="../../../1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-10.02.14.excalidraw" data-for="1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-10.02.14.excalidraw">z.Drawing 2022-01-18 10.02.14.excalidraw</a></li></li><li><li><a href="../../../1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-10.05.09.excalidraw" data-for="1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-10.05.09.excalidraw">z.Drawing 2022-01-18 10.05.09.excalidraw</a></li></li><li><li><a href="../../../1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-10.06.05.excalidraw" data-for="1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-10.06.05.excalidraw">z.Drawing 2022-01-18 10.06.05.excalidraw</a></li></li><li><li><a href="../../../1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-10.06.32.excalidraw" data-for="1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-10.06.32.excalidraw">z.Drawing 2022-01-18 10.06.32.excalidraw</a></li></li><li><li><a href="../../../1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-10.07.11.excalidraw" data-for="1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-10.07.11.excalidraw">z.Drawing 2022-01-18 10.07.11.excalidraw</a></li></li><li><li><a href="../../../1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-10.07.54.excalidraw" data-for="1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-10.07.54.excalidraw">z.Drawing 2022-01-18 10.07.54.excalidraw</a></li></li><li><li><a href="../../../1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-10.08.31.excalidraw" data-for="1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-10.08.31.excalidraw">z.Drawing 2022-01-18 10.08.31.excalidraw</a></li></li></ul></div></div></li><li><li><a href="../../../1.theory/robot_basics/0.robot_theory_overview" data-for="1.theory/robot_basics/0.robot_theory_overview">0.robot_theory_overview</a></li></li><li><li><a href="../../../1.theory/robot_basics/inverse_kinematic" data-for="1.theory/robot_basics/inverse_kinematic">inverse_kinematic</a></li></li><li><li><a href="../../../1.theory/robot_basics/legged_robot" data-for="1.theory/robot_basics/legged_robot">legged_robot</a></li></li></ul></div></div></li><li><li><a href="../../../1.theory/debug" data-for="1.theory/debug">debug</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/2.application"><button class="folder-button"><p class="folder-title">2.application</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/2.application"><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/2.application/robotics"><button class="folder-button"><p class="folder-title">robotics</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/2.application/robotics"><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/2.application/robotics/actual_robots"><button class="folder-button"><p class="folder-title">actual_robots</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/2.application/robotics/actual_robots"><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/2.application/robotics/actual_robots/ur_robot"><button class="folder-button"><p class="folder-title">ur_robot</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/2.application/robotics/actual_robots/ur_robot"><li><li><a href="../../../2.application/robotics/actual_robots/ur_robot/ur_robot" data-for="2.application/robotics/actual_robots/ur_robot/ur_robot">ur_robot</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/2.application/robotics/actual_robots/yumi"><button class="folder-button"><p class="folder-title">yumi</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/2.application/robotics/actual_robots/yumi"><li><li><a href="../../../2.application/robotics/actual_robots/yumi/full_gripper_function_access" data-for="2.application/robotics/actual_robots/yumi/full_gripper_function_access">full_gripper_function_access</a></li></li><li><li><a href="../../../2.application/robotics/actual_robots/yumi/pendant_setup" data-for="2.application/robotics/actual_robots/yumi/pendant_setup">pendant_setup</a></li></li><li><li><a href="../../../2.application/robotics/actual_robots/yumi/ref" data-for="2.application/robotics/actual_robots/yumi/ref">ref</a></li></li><li><li><a href="../../../2.application/robotics/actual_robots/yumi/ros_setup" data-for="2.application/robotics/actual_robots/yumi/ros_setup">ros_setup</a></li></li><li><li><a href="../../../2.application/robotics/actual_robots/yumi/ros_upgrade" data-for="2.application/robotics/actual_robots/yumi/ros_upgrade">ros_upgrade</a></li></li><li><li><a href="../../../2.application/robotics/actual_robots/yumi/ros2_upgrade" data-for="2.application/robotics/actual_robots/yumi/ros2_upgrade">ros2_upgrade</a></li></li><li><li><a href="../../../2.application/robotics/actual_robots/yumi/yumi_manual" data-for="2.application/robotics/actual_robots/yumi/yumi_manual">yumi_manual</a></li></li><li><li><a href="../../../2.application/robotics/actual_robots/yumi/yumi_programming" data-for="2.application/robotics/actual_robots/yumi/yumi_programming">yumi_programming</a></li></li></ul></div></div></li><li><li><a href="../../../2.application/robotics/actual_robots/robot_list" data-for="2.application/robotics/actual_robots/robot_list">robot_list</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/2.application/robotics/robot_hardware"><button class="folder-button"><p class="folder-title">robot_hardware</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/2.application/robotics/robot_hardware"><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/2.application/robotics/robot_hardware/realsense"><button class="folder-button"><p class="folder-title">realsense</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/2.application/robotics/robot_hardware/realsense"><li><li><a href="../../../2.application/robotics/robot_hardware/realsense/realsense" data-for="2.application/robotics/robot_hardware/realsense/realsense">realsense</a></li></li><li><li><a href="../../../2.application/robotics/robot_hardware/realsense/realsense_ros_wrapper" data-for="2.application/robotics/robot_hardware/realsense/realsense_ros_wrapper">realsense_ros_wrapper</a></li></li></ul></div></div></li><li><li><a href="../../../2.application/robotics/robot_hardware/actuator" data-for="2.application/robotics/robot_hardware/actuator">actuator</a></li></li><li><li><a href="../../../2.application/robotics/robot_hardware/end-effector_tools" data-for="2.application/robotics/robot_hardware/end-effector_tools">end-effector_tools</a></li></li><li><li><a href="../../../2.application/robotics/robot_hardware/sensors" data-for="2.application/robotics/robot_hardware/sensors">sensors</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/2.application/robotics/robot_software"><button class="folder-button"><p class="folder-title">robot_software</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/2.application/robotics/robot_software"><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/2.application/robotics/robot_software/computer_vision"><button class="folder-button"><p class="folder-title">computer_vision</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/2.application/robotics/robot_software/computer_vision"><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/2.application/robotics/robot_software/computer_vision/opencv"><button class="folder-button"><p class="folder-title">opencv</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/2.application/robotics/robot_software/computer_vision/opencv"><li><li><a href="../../../2.application/robotics/robot_software/computer_vision/opencv/opencv_basic" data-for="2.application/robotics/robot_software/computer_vision/opencv/opencv_basic">opencv_basic</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/computer_vision/opencv/opencv_camera" data-for="2.application/robotics/robot_software/computer_vision/opencv/opencv_camera">opencv_camera</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/computer_vision/opencv/opencv_color" data-for="2.application/robotics/robot_software/computer_vision/opencv/opencv_color">opencv_color</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/computer_vision/opencv/opencv_fiducial_marker" data-for="2.application/robotics/robot_software/computer_vision/opencv/opencv_fiducial_marker">opencv_fiducial_marker</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/computer_vision/opencv/opencv_geometry" data-for="2.application/robotics/robot_software/computer_vision/opencv/opencv_geometry">opencv_geometry</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/computer_vision/opencv/opencv_overview" data-for="2.application/robotics/robot_software/computer_vision/opencv/opencv_overview">opencv_overview</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/computer_vision/opencv/opencv_projection" data-for="2.application/robotics/robot_software/computer_vision/opencv/opencv_projection">opencv_projection</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/computer_vision/opencv/opencv_similiarity" data-for="2.application/robotics/robot_software/computer_vision/opencv/opencv_similiarity">opencv_similiarity</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/computer_vision/opencv/opencv_transform" data-for="2.application/robotics/robot_software/computer_vision/opencv/opencv_transform">opencv_transform</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/computer_vision/opencv/opencv_visualization" data-for="2.application/robotics/robot_software/computer_vision/opencv/opencv_visualization">opencv_visualization</a></li></li></ul></div></div></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/2.application/robotics/robot_software/ik"><button class="folder-button"><p class="folder-title">ik</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/2.application/robotics/robot_software/ik"><li><li><a href="../../../2.application/robotics/robot_software/ik/kdl" data-for="2.application/robotics/robot_software/ik/kdl">kdl</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/ik/relaxed_ik" data-for="2.application/robotics/robot_software/ik/relaxed_ik">relaxed_ik</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/ik/trac_ik" data-for="2.application/robotics/robot_software/ik/trac_ik">trac_ik</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/2.application/robotics/robot_software/point_cloud"><button class="folder-button"><p class="folder-title">point_cloud</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/2.application/robotics/robot_software/point_cloud"><li><li><a href="../../../2.application/robotics/robot_software/point_cloud/open3d" data-for="2.application/robotics/robot_software/point_cloud/open3d">open3d</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/point_cloud/pcl" data-for="2.application/robotics/robot_software/point_cloud/pcl">pcl</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/point_cloud/point_cloud_overview" data-for="2.application/robotics/robot_software/point_cloud/point_cloud_overview">point_cloud_overview</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/2.application/robotics/robot_software/ros"><button class="folder-button"><p class="folder-title">ros</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/2.application/robotics/robot_software/ros"><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/2.application/robotics/robot_software/ros/msg"><button class="folder-button"><p class="folder-title">msg</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/2.application/robotics/robot_software/ros/msg"><li><li><a href="../../../2.application/robotics/robot_software/ros/msg/geometry_msgs" data-for="2.application/robotics/robot_software/ros/msg/geometry_msgs">geometry_msgs</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/ros/msg/ros_message" data-for="2.application/robotics/robot_software/ros/msg/ros_message">ros_message</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/ros/msg/sensor_mgs" data-for="2.application/robotics/robot_software/ros/msg/sensor_mgs">sensor_mgs</a></li></li></ul></div></div></li><li><li><a href="../../../2.application/robotics/robot_software/ros/compile_kinetic_on_18.04" data-for="2.application/robotics/robot_software/ros/compile_kinetic_on_18.04">compile_kinetic_on_18.04</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/ros/joystick" data-for="2.application/robotics/robot_software/ros/joystick">joystick</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/ros/moveit" data-for="2.application/robotics/robot_software/ros/moveit">moveit</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/ros/ros_ar_track_alvar" data-for="2.application/robotics/robot_software/ros/ros_ar_track_alvar">ros_ar_track_alvar</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/ros/ros_basic" data-for="2.application/robotics/robot_software/ros/ros_basic">ros_basic</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/ros/ros_odom" data-for="2.application/robotics/robot_software/ros/ros_odom">ros_odom</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/ros/ros_overview" data-for="2.application/robotics/robot_software/ros/ros_overview">ros_overview</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/ros/ros_pack" data-for="2.application/robotics/robot_software/ros/ros_pack">ros_pack</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/ros/ros_setup" data-for="2.application/robotics/robot_software/ros/ros_setup">ros_setup</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/ros/ros_srv" data-for="2.application/robotics/robot_software/ros/ros_srv">ros_srv</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/ros/roslaunch" data-for="2.application/robotics/robot_software/ros/roslaunch">roslaunch</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/ros/rosparam" data-for="2.application/robotics/robot_software/ros/rosparam">rosparam</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/ros/rviz" data-for="2.application/robotics/robot_software/ros/rviz">rviz</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/ros/sdf" data-for="2.application/robotics/robot_software/ros/sdf">sdf</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/ros/tf" data-for="2.application/robotics/robot_software/ros/tf">tf</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/ros/tf2" data-for="2.application/robotics/robot_software/ros/tf2">tf2</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/ros/urdf" data-for="2.application/robotics/robot_software/ros/urdf">urdf</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/ros/usb_cam" data-for="2.application/robotics/robot_software/ros/usb_cam">usb_cam</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/2.application/robotics/robot_software/ros2"><button class="folder-button"><p class="folder-title">ros2</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/2.application/robotics/robot_software/ros2"><li><li><a href="../../../2.application/robotics/robot_software/ros2/upgrade_to_ros2" data-for="2.application/robotics/robot_software/ros2/upgrade_to_ros2">upgrade_to_ros2</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/2.application/robotics/robot_software/simulator"><button class="folder-button"><p class="folder-title">simulator</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/2.application/robotics/robot_software/simulator"><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/2.application/robotics/robot_software/simulator/gazebo"><button class="folder-button"><p class="folder-title">gazebo</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/2.application/robotics/robot_software/simulator/gazebo"><li><li><a href="../../../2.application/robotics/robot_software/simulator/gazebo/gazebo_accessories" data-for="2.application/robotics/robot_software/simulator/gazebo/gazebo_accessories">gazebo_accessories</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/simulator/gazebo/gazebo_overview" data-for="2.application/robotics/robot_software/simulator/gazebo/gazebo_overview">gazebo_overview</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/simulator/gazebo/gazebo_plugin" data-for="2.application/robotics/robot_software/simulator/gazebo/gazebo_plugin">gazebo_plugin</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/simulator/gazebo/gazebo_rl" data-for="2.application/robotics/robot_software/simulator/gazebo/gazebo_rl">gazebo_rl</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/simulator/gazebo/ignition_api" data-for="2.application/robotics/robot_software/simulator/gazebo/ignition_api">ignition_api</a></li></li></ul></div></div></li><li><li><a href="../../../2.application/robotics/robot_software/simulator/mujoco" data-for="2.application/robotics/robot_software/simulator/mujoco">mujoco</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/simulator/openai_gym_dev" data-for="2.application/robotics/robot_software/simulator/openai_gym_dev">openai_gym_dev</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/simulator/rl_playground" data-for="2.application/robotics/robot_software/simulator/rl_playground">rl_playground</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/simulator/simulator_overview" data-for="2.application/robotics/robot_software/simulator/simulator_overview">simulator_overview</a></li></li></ul></div></div></li><li><li><a href="../../../2.application/robotics/robot_software/fiducial_marker" data-for="2.application/robotics/robot_software/fiducial_marker">fiducial_marker</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/motion_planner" data-for="2.application/robotics/robot_software/motion_planner">motion_planner</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/optimization" data-for="2.application/robotics/robot_software/optimization">optimization</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/pose_estimation" data-for="2.application/robotics/robot_software/pose_estimation">pose_estimation</a></li></li><li><li><a href="../../../2.application/robotics/robot_software/robotics_toolbox_matlab" data-for="2.application/robotics/robot_software/robotics_toolbox_matlab">robotics_toolbox_matlab</a></li></li></ul></div></div></li><li><li><a href="../../../2.application/robotics/0.application_overview" data-for="2.application/robotics/0.application_overview">0.application_overview</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/2.application/source_code_analysis"><button class="folder-button"><p class="folder-title">source_code_analysis</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/2.application/source_code_analysis"><li><li><a href="../../../2.application/source_code_analysis/dqn_for_breakout" data-for="2.application/source_code_analysis/dqn_for_breakout">dqn_for_breakout</a></li></li><li><li><a href="../../../2.application/source_code_analysis/flappy_bird_mpc" data-for="2.application/source_code_analysis/flappy_bird_mpc">flappy_bird_mpc</a></li></li><li><li><a href="../../../2.application/source_code_analysis/openai" data-for="2.application/source_code_analysis/openai">openai</a></li></li></ul></div></div></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/3.hardware"><button class="folder-button"><p class="folder-title">3.hardware</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/3.hardware"><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/3.hardware/3d_printing"><button class="folder-button"><p class="folder-title">3d_printing</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/3.hardware/3d_printing"><li><li><a href="../../../3.hardware/3d_printing/ender-v3" data-for="3.hardware/3d_printing/ender-v3">ender-v3</a></li></li><li><li><a href="../../../3.hardware/3d_printing/fdm_basic" data-for="3.hardware/3d_printing/fdm_basic">fdm_basic</a></li></li><li><li><a href="../../../3.hardware/3d_printing/fdm_design_guide" data-for="3.hardware/3d_printing/fdm_design_guide">fdm_design_guide</a></li></li><li><li><a href="../../../3.hardware/3d_printing/fdm_material" data-for="3.hardware/3d_printing/fdm_material">fdm_material</a></li></li><li><li><a href="../../../3.hardware/3d_printing/fdm_nozzle" data-for="3.hardware/3d_printing/fdm_nozzle">fdm_nozzle</a></li></li><li><li><a href="../../../3.hardware/3d_printing/fdm_overview" data-for="3.hardware/3d_printing/fdm_overview">fdm_overview</a></li></li><li><li><a href="../../../3.hardware/3d_printing/fdm_transparent_printing" data-for="3.hardware/3d_printing/fdm_transparent_printing">fdm_transparent_printing</a></li></li><li><li><a href="../../../3.hardware/3d_printing/sla" data-for="3.hardware/3d_printing/sla">sla</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/3.hardware/EE"><button class="folder-button"><p class="folder-title">EE</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/3.hardware/EE"><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/3.hardware/EE/mcu"><button class="folder-button"><p class="folder-title">mcu</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/3.hardware/EE/mcu"><li><li><a href="../../../3.hardware/EE/mcu/arduino" data-for="3.hardware/EE/mcu/arduino">arduino</a></li></li><li><li><a href="../../../3.hardware/EE/mcu/avr" data-for="3.hardware/EE/mcu/avr">avr</a></li></li><li><li><a href="../../../3.hardware/EE/mcu/ble_module" data-for="3.hardware/EE/mcu/ble_module">ble_module</a></li></li><li><li><a href="../../../3.hardware/EE/mcu/communication" data-for="3.hardware/EE/mcu/communication">communication</a></li></li><li><li><a href="../../../3.hardware/EE/mcu/esp32" data-for="3.hardware/EE/mcu/esp32">esp32</a></li></li><li><li><a href="../../../3.hardware/EE/mcu/mcu_overview" data-for="3.hardware/EE/mcu/mcu_overview">mcu_overview</a></li></li><li><li><a href="../../../3.hardware/EE/mcu/stc" data-for="3.hardware/EE/mcu/stc">stc</a></li></li><li><li><a href="../../../3.hardware/EE/mcu/stm32" data-for="3.hardware/EE/mcu/stm32">stm32</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/3.hardware/EE/module"><button class="folder-button"><p class="folder-title">module</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/3.hardware/EE/module"><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/3.hardware/EE/module/display"><button class="folder-button"><p class="folder-title">display</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/3.hardware/EE/module/display"><li><li><a href="../../../3.hardware/EE/module/display/0.oled_overview" data-for="3.hardware/EE/module/display/0.oled_overview">0.oled_overview</a></li></li><li><li><a href="../../../3.hardware/EE/module/display/ch1115" data-for="3.hardware/EE/module/display/ch1115">ch1115</a></li></li><li><li><a href="../../../3.hardware/EE/module/display/ssd1306" data-for="3.hardware/EE/module/display/ssd1306">ssd1306</a></li></li><li><li><a href="../../../3.hardware/EE/module/display/ssd1312" data-for="3.hardware/EE/module/display/ssd1312">ssd1312</a></li></li></ul></div></div></li><li><li><a href="../../../3.hardware/EE/module/communication" data-for="3.hardware/EE/module/communication">communication</a></li></li><li><li><a href="../../../3.hardware/EE/module/design_module" data-for="3.hardware/EE/module/design_module">design_module</a></li></li><li><li><a href="../../../3.hardware/EE/module/pneumatic" data-for="3.hardware/EE/module/pneumatic">pneumatic</a></li></li><li><li><a href="../../../3.hardware/EE/module/sensors" data-for="3.hardware/EE/module/sensors">sensors</a></li></li></ul></div></div></li><li><li><a href="../../../3.hardware/EE/74series" data-for="3.hardware/EE/74series">74series</a></li></li><li><li><a href="../../../3.hardware/EE/battery" data-for="3.hardware/EE/battery">battery</a></li></li><li><li><a href="../../../3.hardware/EE/component" data-for="3.hardware/EE/component">component</a></li></li><li><li><a href="../../../3.hardware/EE/connector" data-for="3.hardware/EE/connector">connector</a></li></li><li><li><a href="../../../3.hardware/EE/motor" data-for="3.hardware/EE/motor">motor</a></li></li><li><li><a href="../../../3.hardware/EE/pcb_design" data-for="3.hardware/EE/pcb_design">pcb_design</a></li></li><li><li><a href="../../../3.hardware/EE/transistor" data-for="3.hardware/EE/transistor">transistor</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/3.hardware/mech"><button class="folder-button"><p class="folder-title">mech</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/3.hardware/mech"><li><li><a href="../../../3.hardware/mech/aluminum_extrusion" data-for="3.hardware/mech/aluminum_extrusion">aluminum_extrusion</a></li></li><li><li><a href="../../../3.hardware/mech/bolt_screw_nut" data-for="3.hardware/mech/bolt_screw_nut">bolt_screw_nut</a></li></li><li><li><a href="../../../3.hardware/mech/gear" data-for="3.hardware/mech/gear">gear</a></li></li><li><li><a href="../../../3.hardware/mech/general" data-for="3.hardware/mech/general">general</a></li></li><li><li><a href="../../../3.hardware/mech/material" data-for="3.hardware/mech/material">material</a></li></li><li><li><a href="../../../3.hardware/mech/pin" data-for="3.hardware/mech/pin">pin</a></li></li><li><li><a href="../../../3.hardware/mech/shopping" data-for="3.hardware/mech/shopping">shopping</a></li></li><li><li><a href="../../../3.hardware/mech/threaded_pipe" data-for="3.hardware/mech/threaded_pipe">threaded_pipe</a></li></li></ul></div></div></li><li><li><a href="../../../3.hardware/cam_n_tracking" data-for="3.hardware/cam_n_tracking">cam_n_tracking</a></li></li><li><li><a href="../../../3.hardware/chemical_etch" data-for="3.hardware/chemical_etch">chemical_etch</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/4.software"><button class="folder-button"><p class="folder-title">4.software</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/4.software"><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/4.software/3d_design_tools"><button class="folder-button"><p class="folder-title">3d_design_tools</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/4.software/3d_design_tools"><li><li><a href="../../../4.software/3d_design_tools/Meshmixer" data-for="4.software/3d_design_tools/Meshmixer">Meshmixer</a></li></li><li><li><a href="../../../4.software/3d_design_tools/solidworks" data-for="4.software/3d_design_tools/solidworks">solidworks</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/4.software/pcb_design_tools"><button class="folder-button"><p class="folder-title">pcb_design_tools</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/4.software/pcb_design_tools"><li><li><a href="../../../4.software/pcb_design_tools/cadance" data-for="4.software/pcb_design_tools/cadance">cadance</a></li></li><li><li><a href="../../../4.software/pcb_design_tools/kicad" data-for="4.software/pcb_design_tools/kicad">kicad</a></li></li><li><li><a href="../../../4.software/pcb_design_tools/lc_eda" data-for="4.software/pcb_design_tools/lc_eda">lc_eda</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/4.software/programming_language"><button class="folder-button"><p class="folder-title">programming_language</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/4.software/programming_language"><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/4.software/programming_language/cpp"><button class="folder-button"><p class="folder-title">cpp</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/4.software/programming_language/cpp"><li><li><a href="../../../4.software/programming_language/cpp/cpp_basic" data-for="4.software/programming_language/cpp/cpp_basic">cpp_basic</a></li></li><li><li><a href="../../../4.software/programming_language/cpp/cpp_overview" data-for="4.software/programming_language/cpp/cpp_overview">cpp_overview</a></li></li><li><li><a href="../../../4.software/programming_language/cpp/makefile" data-for="4.software/programming_language/cpp/makefile">makefile</a></li></li><li><li><a href="../../../4.software/programming_language/cpp/vs_code_crossplatform" data-for="4.software/programming_language/cpp/vs_code_crossplatform">vs_code_crossplatform</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/4.software/programming_language/python"><button class="folder-button"><p class="folder-title">python</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/4.software/programming_language/python"><li><li><a href="../../../4.software/programming_language/python/00.python_basic" data-for="4.software/programming_language/python/00.python_basic">00.python_basic</a></li></li><li><li><a href="../../../4.software/programming_language/python/01.python_class" data-for="4.software/programming_language/python/01.python_class">01.python_class</a></li></li><li><li><a href="../../../4.software/programming_language/python/02.python_lib" data-for="4.software/programming_language/python/02.python_lib">02.python_lib</a></li></li><li><li><a href="../../../4.software/programming_language/python/09.python_debug" data-for="4.software/programming_language/python/09.python_debug">09.python_debug</a></li></li><li><li><a href="../../../4.software/programming_language/python/10.numpy" data-for="4.software/programming_language/python/10.numpy">10.numpy</a></li></li><li><li><a href="../../../4.software/programming_language/python/11.matplotlib" data-for="4.software/programming_language/python/11.matplotlib">11.matplotlib</a></li></li><li><li><a href="../../../4.software/programming_language/python/igraph" data-for="4.software/programming_language/python/igraph">igraph</a></li></li><li><li><a href="../../../4.software/programming_language/python/plotly" data-for="4.software/programming_language/python/plotly">plotly</a></li></li><li><li><a href="../../../4.software/programming_language/python/py_executable" data-for="4.software/programming_language/python/py_executable">py_executable</a></li></li><li><li><a href="../../../4.software/programming_language/python/py_transforms3d" data-for="4.software/programming_language/python/py_transforms3d">py_transforms3d</a></li></li><li><li><a href="../../../4.software/programming_language/python/py_xml" data-for="4.software/programming_language/python/py_xml">py_xml</a></li></li><li><li><a href="../../../4.software/programming_language/python/pybox2d" data-for="4.software/programming_language/python/pybox2d">pybox2d</a></li></li><li><li><a href="../../../4.software/programming_language/python/pyppeteer" data-for="4.software/programming_language/python/pyppeteer">pyppeteer</a></li></li><li><li><a href="../../../4.software/programming_language/python/pyqt5" data-for="4.software/programming_language/python/pyqt5">pyqt5</a></li></li><li><li><a href="../../../4.software/programming_language/python/scipy" data-for="4.software/programming_language/python/scipy">scipy</a></li></li><li><li><a href="../../../4.software/programming_language/python/shapely" data-for="4.software/programming_language/python/shapely">shapely</a></li></li><li><li><a href="../../../4.software/programming_language/python/sklearn" data-for="4.software/programming_language/python/sklearn">sklearn</a></li></li></ul></div></div></li><li><li><a href="../../../4.software/programming_language/gpu_programming_overview" data-for="4.software/programming_language/gpu_programming_overview">gpu_programming_overview</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/4.software/text_tools_paper-writing"><button class="folder-button"><p class="folder-title">text_tools_paper-writing</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/4.software/text_tools_paper-writing"><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/4.software/text_tools_paper-writing/latex"><button class="folder-button"><p class="folder-title">latex</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/4.software/text_tools_paper-writing/latex"><li><li><a href="../../../4.software/text_tools_paper-writing/latex/latex_algorithm" data-for="4.software/text_tools_paper-writing/latex/latex_algorithm">latex_algorithm</a></li></li><li><li><a href="../../../4.software/text_tools_paper-writing/latex/latex_basic" data-for="4.software/text_tools_paper-writing/latex/latex_basic">latex_basic</a></li></li><li><li><a href="../../../4.software/text_tools_paper-writing/latex/latex_figure" data-for="4.software/text_tools_paper-writing/latex/latex_figure">latex_figure</a></li></li><li><li><a href="../../../4.software/text_tools_paper-writing/latex/latex_math" data-for="4.software/text_tools_paper-writing/latex/latex_math">latex_math</a></li></li><li><li><a href="../../../4.software/text_tools_paper-writing/latex/latex_table" data-for="4.software/text_tools_paper-writing/latex/latex_table">latex_table</a></li></li></ul></div></div></li><li><li><a href="../../../4.software/text_tools_paper-writing/0.paper_writing_tools" data-for="4.software/text_tools_paper-writing/0.paper_writing_tools">0.paper_writing_tools</a></li></li><li><li><a href="../../../4.software/text_tools_paper-writing/draw_io" data-for="4.software/text_tools_paper-writing/draw_io">draw_io</a></li></li><li><li><a href="../../../4.software/text_tools_paper-writing/graphviz" data-for="4.software/text_tools_paper-writing/graphviz">graphviz</a></li></li><li><li><a href="../../../4.software/text_tools_paper-writing/imagemagick" data-for="4.software/text_tools_paper-writing/imagemagick">imagemagick</a></li></li><li><li><a href="../../../4.software/text_tools_paper-writing/mermaid" data-for="4.software/text_tools_paper-writing/mermaid">mermaid</a></li></li><li><li><a href="../../../4.software/text_tools_paper-writing/obsidian" data-for="4.software/text_tools_paper-writing/obsidian">obsidian</a></li></li><li><li><a href="../../../4.software/text_tools_paper-writing/sketch_lib" data-for="4.software/text_tools_paper-writing/sketch_lib">sketch_lib</a></li></li><li><li><a href="../../../4.software/text_tools_paper-writing/vnote" data-for="4.software/text_tools_paper-writing/vnote">vnote</a></li></li><li><li><a href="../../../4.software/text_tools_paper-writing/word_math" data-for="4.software/text_tools_paper-writing/word_math">word_math</a></li></li><li><li><a href="../../../4.software/text_tools_paper-writing/zotero" data-for="4.software/text_tools_paper-writing/zotero">zotero</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/4.software/unity"><button class="folder-button"><p class="folder-title">unity</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/4.software/unity"><li><li><a href="../../../4.software/unity/left_hand_to_quaternion" data-for="4.software/unity/left_hand_to_quaternion">left_hand_to_quaternion</a></li></li><li><li><a href="../../../4.software/unity/unity" data-for="4.software/unity/unity">unity</a></li></li></ul></div></div></li><li><li><a href="../../../4.software/audacity" data-for="4.software/audacity">audacity</a></li></li><li><li><a href="../../../4.software/davinci" data-for="4.software/davinci">davinci</a></li></li><li><li><a href="../../../4.software/docker" data-for="4.software/docker">docker</a></li></li><li><li><a href="../../../4.software/excel" data-for="4.software/excel">excel</a></li></li><li><li><a href="../../../4.software/ffmpeg" data-for="4.software/ffmpeg">ffmpeg</a></li></li><li><li><a href="../../../4.software/git" data-for="4.software/git">git</a></li></li><li><li><a href="../../../4.software/gstreamer" data-for="4.software/gstreamer">gstreamer</a></li></li><li><li><a href="../../../4.software/hexo" data-for="4.software/hexo">hexo</a></li></li><li><li><a href="../../../4.software/krita" data-for="4.software/krita">krita</a></li></li><li><li><a href="../../../4.software/macos" data-for="4.software/macos">macos</a></li></li><li><li><a href="../../../4.software/midi_file" data-for="4.software/midi_file">midi_file</a></li></li><li><li><a href="../../../4.software/robotics_control_platform" data-for="4.software/robotics_control_platform">robotics_control_platform</a></li></li><li><li><a href="../../../4.software/software_list" data-for="4.software/software_list">software_list</a></li></li><li><li><a href="../../../4.software/ubuntu" data-for="4.software/ubuntu">ubuntu</a></li></li><li><li><a href="../../../4.software/vs_code" data-for="4.software/vs_code">vs_code</a></li></li><li><li><a href="../../../4.software/windows" data-for="4.software/windows">windows</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/5.research_note"><button class="folder-button"><p class="folder-title">5.research_note</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/5.research_note"><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/5.research_note/methodology"><button class="folder-button"><p class="folder-title">methodology</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/5.research_note/methodology"><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/5.research_note/methodology/writing_example"><button class="folder-button"><p class="folder-title">writing_example</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/5.research_note/methodology/writing_example"><li><li><a href="../../../5.research_note/methodology/writing_example/10.coil_paper" data-for="5.research_note/methodology/writing_example/10.coil_paper">10.coil_paper</a></li></li><li><li><a href="../../../5.research_note/methodology/writing_example/10.gpu_dp_paper" data-for="5.research_note/methodology/writing_example/10.gpu_dp_paper">10.gpu_dp_paper</a></li></li><li><li><a href="../../../5.research_note/methodology/writing_example/20.review_01" data-for="5.research_note/methodology/writing_example/20.review_01">20.review_01</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/5.research_note/methodology/wrtting4ieee"><button class="folder-button"><p class="folder-title">wrtting4ieee</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/5.research_note/methodology/wrtting4ieee"><li><li><a href="../../../5.research_note/methodology/wrtting4ieee/ieee_general" data-for="5.research_note/methodology/wrtting4ieee/ieee_general">ieee_general</a></li></li><li><li><a href="../../../5.research_note/methodology/wrtting4ieee/ral_writing" data-for="5.research_note/methodology/wrtting4ieee/ral_writing">ral_writing</a></li></li><li><li><a href="../../../5.research_note/methodology/wrtting4ieee/writing_reference" data-for="5.research_note/methodology/wrtting4ieee/writing_reference">writing_reference</a></li></li></ul></div></div></li><li><li><a href="../../../5.research_note/methodology/00.basic" data-for="5.research_note/methodology/00.basic">00.basic</a></li></li><li><li><a href="../../../5.research_note/methodology/01.study" data-for="5.research_note/methodology/01.study">01.study</a></li></li><li><li><a href="../../../5.research_note/methodology/02.general_research" data-for="5.research_note/methodology/02.general_research">02.general_research</a></li></li><li><li><a href="../../../5.research_note/methodology/03.robot_design_concept" data-for="5.research_note/methodology/03.robot_design_concept">03.robot_design_concept</a></li></li><li><li><a href="../../../5.research_note/methodology/10.meeting" data-for="5.research_note/methodology/10.meeting">10.meeting</a></li></li><li><li><a href="../../../5.research_note/methodology/20.reading" data-for="5.research_note/methodology/20.reading">20.reading</a></li></li><li><li><a href="../../../5.research_note/methodology/30.writing" data-for="5.research_note/methodology/30.writing">30.writing</a></li></li><li><li><a href="../../../5.research_note/methodology/31.figures" data-for="5.research_note/methodology/31.figures">31.figures</a></li></li><li><li><a href="../../../5.research_note/methodology/31.post_on_arxiv" data-for="5.research_note/methodology/31.post_on_arxiv">31.post_on_arxiv</a></li></li><li><li><a href="../../../5.research_note/methodology/35.thesis" data-for="5.research_note/methodology/35.thesis">35.thesis</a></li></li><li><li><a href="../../../5.research_note/methodology/40.presentation_n_slides" data-for="5.research_note/methodology/40.presentation_n_slides">40.presentation_n_slides</a></li></li><li><li><a href="../../../5.research_note/methodology/42.poster" data-for="5.research_note/methodology/42.poster">42.poster</a></li></li><li><li><a href="../../../5.research_note/methodology/50.video" data-for="5.research_note/methodology/50.video">50.video</a></li></li><li><li><a href="../../../5.research_note/methodology/60.response_n_review" data-for="5.research_note/methodology/60.response_n_review">60.response_n_review</a></li></li><li><li><a href="../../../5.research_note/methodology/jean-luc_doumont" data-for="5.research_note/methodology/jean-luc_doumont">jean-luc_doumont</a></li></li><li><li><a href="../../../5.research_note/methodology/website" data-for="5.research_note/methodology/website">website</a></li></li></ul></div></div></li><li><li><a href="../../../5.research_note/conference" data-for="5.research_note/conference">conference</a></li></li><li><li><a href="../../../5.research_note/labs_and-people" data-for="5.research_note/labs_and-people">labs_and people</a></li></li><li><li><a href="../../../5.research_note/robot_conf_n_trans" data-for="5.research_note/robot_conf_n_trans">robot_conf_n_trans</a></li></li><li><li><a href="../../../5.research_note/teaching" data-for="5.research_note/teaching">teaching</a></li></li></ul></div></div></li><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/6.hobby"><button class="folder-button"><p class="folder-title">6.hobby</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/6.hobby"><li><div><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div data-folderpath="/6.hobby/rc"><button class="folder-button"><p class="folder-title">rc</p></button></div></div><div class="folder-outer "><ul style="padding-left:1.4rem;" class="content" data-folderul="/6.hobby/rc"><li><li><a href="../../../6.hobby/rc/edge_tx" data-for="6.hobby/rc/edge_tx">edge_tx</a></li></li><li><li><a href="../../../6.hobby/rc/quad_debug" data-for="6.hobby/rc/quad_debug">quad_debug</a></li></li><li><li><a href="../../../6.hobby/rc/quadcopter_overview" data-for="6.hobby/rc/quadcopter_overview">quadcopter_overview</a></li></li></ul></div></div></li></ul></div></div></li></ul></div></div></li><li id="explorer-end"></li></ul></div></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../../..">Home</a><p> > </p></div><div class="breadcrumb-element"><a href="../../../1.theory/">1.theory</a><p> > </p></div><div class="breadcrumb-element"><a href="../../../1.theory/0.algorithm_basic/">0.algorithm_basic</a><p> > </p></div><div class="breadcrumb-element"><a href="../../../1.theory/0.algorithm_basic/parallel_computing/">Parallel_computing</a><p> > </p></div><div class="breadcrumb-element"><a href>Parallel_reduction</a></div></nav><h1 class="article-title">parallel_reduction</h1><p class="content-meta">Mar 11, 2026, 18 min read</p><ul class="tags"><li><a href="../../../tags/cuda" class="internal tag-link">#cuda</a></li><li><a href="../../../tags/parallelcomputing" class="internal tag-link">#parallelcomputing</a></li><li><a href="../../../tags/algorithm" class="internal tag-link">#algorithm</a></li></ul></div></div><article class="popover-hint"><h1 id="parallel-reduction">Parallel Reduction<a aria-hidden="true" tabindex="-1" href="#parallel-reduction" class="internal"> §</a></h1>
+<p><big><em>参考<a href="https://developer.download.nvidia.com/assets/cuda/files/reduction.pdf" class="external">nvidia: optimizing parallel reduction in CUDA</a></em></big></p>
+<h2 id="优化的核心问题">优化的核心问题<a aria-hidden="true" tabindex="-1" href="#优化的核心问题" class="internal"> §</a></h2>
+<ul>
+<li>
+<p>Parallel reduction优化的核心之一是减小同一个warp内部的线程差异化，因此在kernel初始化时或在global memory初始化时就应将数据补齐至2的次幂且大于等于32（补0或其他相应值），在计算过程中尽量避免可能在一个warp内导致不同走向的三元操作符和条件判断生效，所有操作尽量以32个连续threads作为最小单位。</p>
+</li>
+<li>
+<p>shared memory的初始化（extern关键字，传入gridSize, blockSize和sizeof(var)*smemSize）：
+若动态声明shared memory，初始化时检查越界 (以下代码未检查越界)</p>
+<ul>
+<li><code>sdata[tid] = g_idata[i];</code>
+<code>sdata[tid] = g_idata[i]+g_idata[i+blockDim.x];</code>
+可能出现越界</li>
+<li><code>sdata[tid] = (i &lt; n)?g_idata[i]:0;</code>
+<code>if (i + blockSize &lt; n) sdata[tid] += g_idata[i + blockSize];</code>
+会将越界后的置为0</li>
+</ul>
+</li>
+<li>
+<p>以下代码应用时应补全边界检查部分。</p>
+</li>
+</ul>
+<h2 id="优化1与2减小warp内部线程间的差异替换求余运算符">优化1与2：减小warp内部线程间的差异，替换求余”%“运算符<a aria-hidden="true" tabindex="-1" href="#优化1与2减小warp内部线程间的差异替换求余运算符" class="internal"> §</a></h2>
+<ul>
+<li>
+<p>Reduction 1：
+通过判断thread ID是否是2的指数的整数倍，选择是否进行运算
+在一个warp内，整个程序的执行过程中始终有部分thread执行if条件，部分执行else条件（从indexing的角度，间隔若干个，有一个工作），即divergent warps</p>
+</li>
+<li>
+<p>Reduction 2：
+通过在indexing时将其赋值为2的指数，跳过了剩余的theads，需判断index是否越界
+在indexing靠前的warp内部，threads始终执行if分支，排在后面的warps/threads会随着迭代依次执行else条件</p>
+</li>
+<li>
+<blockquote>
+<p>Highly divergent warps are very inefficient, and % operator is very slow</p>
+</blockquote>
+<ul>
+<li>注意图中线程的编号</li>
+</ul>
+</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Reduction 1</th><th>Reduction 2</th></tr></thead><tbody><tr><td>![[learning_note/1.theory/0.algorithm_basic/parallel_computing/zz.attachment/reduction1.png</td><td>600]]</td></tr></tbody></table>
+<table style="width:1245px;"><tbody><tr><td>
+<pre>__global__ void reduce0(int* g_odata, int* g_idata, int n)
+{
+    extern __shared__ int sdata[];
+<pre><code>// each thread loads one element from global to shared mem
+unsigned int tid = threadIdx.x;
+unsigned int i = blockIdx.x*blockDim.x + threadIdx.x;
+
+sdata[tid] = g_idata[i];
+__syncthreads();
+
+for (unsigned int s = 1; s &lt; blockDim.x; s *= 2)
+{
+
+    &lt;font color=&quot;#dd0000&quot;>if (tid % (2 * s) == 0)
+        sdata[tid] += sdata[tid + s];&lt;/font>
+    __syncthreads();
+}
+
+// write result for this block to global mem
+if (tid == 0)
+    g_odata[blockIdx.x] = sdata[0];
+	
+</code></pre>
+<p>}
+</p></pre><p></p>
+</td><td>
+<pre>__global__ void reduce1(int* g_odata, int* g_idata, int n)
+{
+    extern __shared__ int sdata[];
+<pre><code>// each thread loads one element from global to shared mem
+unsigned int tid = threadIdx.x;
+unsigned int i = blockIdx.x*blockDim.x + threadIdx.x;
+
+sdata[tid] = g_idata[i];
+__syncthreads();
+
+for (unsigned int s = 1; s &lt; blockDim.x; s *= 2)
+{
+    &lt;font color=&quot;#dd0000&quot;>int index = 2*s*tid;
+    if (index &lt; blockDim.x)
+        sdata[index] += sdata[index + s];&lt;/font>
+    __syncthreads();
+}
+
+// write result for this block to global mem
+if (tid == 0)
+    g_odata[blockIdx.x] = sdata[0];
+	
+</code></pre>
+<p>}
+</p></pre><p></p>
+</td></tr></tbody></table>
+<h2 id="优化3shared-memory-bank冲突">优化3：shared memory bank冲突<a aria-hidden="true" tabindex="-1" href="#优化3shared-memory-bank冲突" class="internal"> §</a></h2>
+<ul>
+<li>
+<p>Shared memory以4byte (32bit)为一个bank，共32个bank（与warp内thread数对应），程序需经过bank再找到具体内存地址。若一个warp内有多个线程同时访问同一个bank的数据就会产生shared memory bank conflicts
+同一个warp内线性寻址或者broadcast可以避免或减少此问题（实现起来也就是在kernel中线性寻址），间隔寻址（如reduction1/2）或者随机寻址可能会造成shared memory bank conflict</p>
+</li>
+<li>
+<p>通过Bank寻址可以下图为例，Ref: <a href="https://stackoverflow.com/questions/3841877/what-is-a-bank-conflict-doing-cuda-opencl-programming" class="external">What is a bank conflict? (Doing Cuda/OpenCL programming)</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Bank</th><th>1</th><th>2</th><th>3</th><th>…</th></tr></thead><tbody><tr><td>Address</td><td>00 01 02 03</td><td>04 05 06 07</td><td>08 09 10 11</td><td>…</td></tr><tr><td>Address</td><td>64 65 66 67</td><td>68 69 70 71</td><td>72 73 74 75</td><td>…</td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr></tbody></table>
+</li>
+<li>
+<blockquote>
+<p>Sequential addressing is conflict free</p>
+</blockquote>
+<p>避免一个warp内的threads同时访问临近bank（shared memory）</p>
+</li>
+<li>
+<p>CUDA toolkit documentation中的配图Ref:<a href="https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#shared-memory-5-x" class="external">I.4.3. Shared Memory</a></p>
+</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>左、右无冲突，中间不同thread访问bank中不同数据，有冲突</th><th>不同thread访问bank中相同数据，左、中、右均无冲突</th></tr></thead><tbody><tr><td><img src="../../../1.theory/0.algorithm_basic/parallel_computing/zz.attachment/mem_conflict.png" width="auto" height="auto"/></td><td><img src="../../../1.theory/0.algorithm_basic/parallel_computing/zz.attachment/mem_no_conflict.png" width="auto" height="auto"/></td></tr></tbody></table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Reduction 2</th><th>Reduction 3</th></tr></thead><tbody><tr><td>![[learning_note/1.theory/0.algorithm_basic/parallel_computing/zz.attachment/reduction2.png</td><td>600]]</td></tr></tbody></table>
+<table style="width:1245px;"><tbody><tr><td>
+<pre>__global__ void reduce1(int* g_odata, int* g_idata, int n)
+{
+    extern __shared__ int sdata[];
+<pre><code>// each thread loads one element from global to shared mem
+unsigned int tid = threadIdx.x;
+unsigned int i = blockIdx.x*blockDim.x + threadIdx.x;
+
+sdata[tid] = g_idata[i];
+__syncthreads();&lt;br />
+&lt;font color=&quot;#dd0000&quot;>for (unsigned int s = 1; s &lt; blockDim.x; s *= 2)
+{
+    int index = 2*s*tid;
+    if (index &lt; blockDim.x)&lt;/font>
+        sdata[index] += sdata[index + s];
+    __syncthreads();
+}
+
+// write result for this block to global mem
+if (tid == 0)
+    g_odata[blockIdx.x] = sdata[0];
+	
+</code></pre>
+<p>}
+</p></pre><p></p>
+</td><td>
+<pre>__global__ void reduce2(int* g_odata, int* g_idata, int n)
+{
+    extern __shared__ int sdata[];<br/>
+    // each thread loads one element from global to shared mem
+    unsigned int tid = threadIdx.x;
+    unsigned int i = blockIdx.x*blockDim.x + threadIdx.x;<br/>
+    sdata[tid] = g_idata[i];
+    __syncthreads();
+<pre><code>&lt;font color=&quot;#dd0000&quot;>for (unsigned int s = blockDim.x/2; s > 0; s >>=1)
+{
+
+    if (tid &lt; s)&lt;/font>
+        sdata[tid] += sdata[tid + s];
+    __syncthreads();
+}
+
+// write result for this block to global mem
+if (tid == 0)
+    g_odata[blockIdx.x] = sdata[0];
+	
+</code></pre>
+<p>}
+</p></pre><p></p>
+</td></tr></tbody></table>
+<h2 id="优化4初始化赋值时完成一次加法">优化4：初始化赋值时完成一次加法<a aria-hidden="true" tabindex="-1" href="#优化4初始化赋值时完成一次加法" class="internal"> §</a></h2>
+<ul>
+<li><font color="#dd0000"><strong>注意！：此时除了kernel函数需要修改，在启动kernel时传入的gridDim也需要进行相应的修改</strong></font>
+因为在初始化时进行了一轮求和运算，因此block数可以减半，每个block内的threads数保持不变（即不需要改变循环中的初值s=blockDim.x/2）
+例如：若同样启动512个threads，Reduction 1～3一个block只能用来计算512个数字之和，在第一个iteration之后停掉其中的一半，即有一半的thread只被用来初始化shared memory，从来没有用来计算。Reduction 4在初始化时每个thread先完成一次计算，即完成了1024->512，随后过程与Reduction 3一样，每次对半停掉thread。</li>
+</ul>
+<table style="width:1245px;"><tbody><tr><th>Reduction 3</th><th>Reduction 4</th></tr><tr><td>
+<pre>__global__ void reduce2(int* g_odata, int* g_idata, int n)
+{
+    extern __shared__ int sdata[];
+<pre><code>// each thread loads one element from global to shared mem
+unsigned int tid = threadIdx.x;
+&lt;font color=&quot;#dd0000&quot;>unsigned int i = blockIdx.x*blockDim.x + threadIdx.x;
+
+sdata[tid] = g_idata[i];&lt;/font>
+__syncthreads();
+
+for (unsigned int s = blockDim.x/2; s > 0; s >>=1)
+{
+    if (tid &lt; s)
+        sdata[tid] += sdata[tid + s];
+    __syncthreads();
+}
+
+// write result for this block to global mem
+if (tid == 0)
+    g_odata[blockIdx.x] = sdata[0];
+	
+</code></pre>
+<p>}
+</p></pre><p></p>
+</td><td>
+<pre>__global__ void reduce3(int* g_odata, int* g_idata, int n)
+{
+    extern __shared__ int sdata[];
+<pre><code>// each thread loads one element from global to shared mem
+unsigned int tid = threadIdx.x;
+&lt;font color=&quot;#dd0000&quot;>unsigned int i = blockIdx.x*(blockDim.x*2) + threadIdx.x;
+
+sdata[tid] = g_idata[i]+g_idata[i+blockDim.x];&lt;/font>
+__syncthreads();
+
+for (unsigned int s = blockDim.x/2; s > 0; s >>=1)
+{
+    if (tid &lt; s)
+        sdata[tid] += sdata[tid+s];
+    __syncthreads();
+}
+
+// write result for this block to global mem
+if (tid == 0)
+    g_odata[blockIdx.x] = sdata[0];
+	
+</code></pre>
+<p>}
+</p></pre><p></p>
+</td></tr></tbody></table>
+<h2 id="优化5部分循环展开">优化5：部分循环展开<a aria-hidden="true" tabindex="-1" href="#优化5部分循环展开" class="internal"> §</a></h2>
+<ul>
+<li>计算的流程前半部分是一样的，当剩余需要计算的threads小于等于32个时，接下来的此时运算将集中在第一个warp中，序号为0~31的thread。为了避免这个warp内线程的差异化，将循环实现的折半求和运算展开为一个线程内的顺序（sequential）运算</li>
+<li>warpReduce中的每一步对于这个warp中的每一个thread都是同步的，不需要额外的<code>__syncthreads()</code>。对于第一个warp省去了for循环中的位移，判断，及循环内部的同步。剩下的warp都将停止<code>在if (tid &lt; 32)</code></li>
+<li><font color="#dd0000"><strong>注意保留device代码的volatile！</strong></font>编译时device代码将直接在kernel内部替换展开。</li>
+</ul>
+<table style="width:1245px;"><tbody><tr><th>Reduction 4</th><th>Reduction 5</th></tr><tr><td align="center" valign="middle">未应用模板</td><td>
+<pre><font color="#dd0000">__device__ void warpReduce(volatile int* sdata, int tid)
+{
+    sdata[tid] += sdata[tid + 32];
+    sdata[tid] += sdata[tid + 16];
+    sdata[tid] += sdata[tid + 8];
+    sdata[tid] += sdata[tid + 4];
+    sdata[tid] += sdata[tid + 2];
+    sdata[tid] += sdata[tid + 1];
+}</font>
+</pre>
+</td></tr><tr><td>
+<pre>__global__ void reduce3(int* g_odata, int* g_idata, int n)
+{
+    extern __shared__ int sdata[];
+<pre><code>// each thread loads one element from global to shared mem
+unsigned int tid = threadIdx.x;
+unsigned int i = blockIdx.x*(blockDim.x*2) + threadIdx.x;
+
+sdata[tid] = g_idata[i]+g_idata[i+blockDim.x];
+__syncthreads();
+
+&lt;font color=&quot;#dd0000&quot;>for (unsigned int s = blockDim.x/2; s > 0; s >>=1)&lt;/font>
+{
+    if (tid &lt; s)
+        sdata[tid] += sdata[tid+s];
+    __syncthreads();
+}
+
+
+// write result for this block to global mem
+if (tid == 0)
+    g_odata[blockIdx.x] = sdata[0];
+	
+</code></pre>
+<p>}
+</p></pre><p></p>
+</td><td>
+<pre>__global__ void reduce4(int* g_odata, int* g_idata, int n)
+{
+    extern __shared__ int sdata[];<br/>
+    // each thread loads one element from global to shared mem
+    unsigned int tid = threadIdx.x;
+    unsigned int i = blockIdx.x*(blockDim.x*2) + threadIdx.x;<br/>
+    sdata[tid] = g_idata[i]+g_idata[i+blockDim.x];
+    __syncthreads();<br/>
+    <font color="#dd0000">for (unsigned int s = blockDim.x/2; s > 32; s >>=1)</font>
+    {
+        if (tid &lt; s)
+            sdata[tid] += sdata[tid+s];
+        __syncthreads();
+    }
+    <font color="#dd0000">if (tid &lt; 32) warpReduce(sdata,tid);</font>
+<pre><code>// write result for this block to global mem
+if (tid == 0)
+    g_odata[blockIdx.x] = sdata[0];
+	
+</code></pre>
+<p>}
+</p></pre><p></p>
+</td></tr></tbody></table>
+<h2 id="优化6使用c模板从而展开全部循环">优化6：使用c++模板从而展开全部循环<a aria-hidden="true" tabindex="-1" href="#优化6使用c模板从而展开全部循环" class="internal"> §</a></h2>
+<ul>
+<li>表格中内容Reduction 6的红色部分将在编译时由编译器根据定义的每个block中thread的数量进行优化。
+从而完成了将整个for循环完整的展开，避免循环中的判断、位移和同步</li>
+</ul>
+<table style="width:1245px;"><tbody><tr><th>Reduction 5</th><th>Reduction 6</th></tr><tr><td>
+<pre><font color="#dd0000">
+__device__ void warpReduce(volatile int* sdata, int tid)
+{
+    sdata[tid] += sdata[tid + 32];
+    sdata[tid] += sdata[tid + 16];
+    sdata[tid] += sdata[tid + 8];
+    sdata[tid] += sdata[tid + 4];
+    sdata[tid] += sdata[tid + 2];
+    sdata[tid] += sdata[tid + 1];
+}</font>
+</pre>
+</td><td>
+<pre><font color="#dd0000">template &lt;unsigned int blockSize>
+__device__ void warpReduce5(volatile int* sdata, int tid)
+{
+    if (blockSize>=64) sdata[tid] += sdata[tid + 32];
+    if (blockSize>=32) sdata[tid] += sdata[tid + 16];
+    if (blockSize>=16) sdata[tid] += sdata[tid + 8];
+    if (blockSize>= 8) sdata[tid] += sdata[tid + 4];
+    if (blockSize>= 4) sdata[tid] += sdata[tid + 2];
+    if (blockSize>= 2) sdata[tid] += sdata[tid + 1];
+}</font>
+</pre>
+</td></tr><tr><td>
+<pre><br/>__global__ void reduce4(int* g_odata, int* g_idata, int n)
+{
+    extern __shared__ int sdata[];<br/>
+    // each thread loads one element from global to shared mem
+    unsigned int tid = threadIdx.x;
+    unsigned int i = blockIdx.x*(blockDim.x*2) + threadIdx.x;<br/>
+    sdata[tid] = g_idata[i]+g_idata[i+blockDim.x];
+    __syncthreads();<br/>
+    <font color="#dd0000">for (unsigned int s = blockDim.x/2; s > 32; s >>=1)
+    {
+        if (tid &lt; s)
+            sdata[tid] += sdata[tid+s];
+        __syncthreads();
+    }</font><br/><br/><br/>
+    <font color="#dd0000">if (tid &lt; 32) warpReduce(sdata,tid);</font><br/>
+    // write result for this block to global mem
+    if (tid == 0)
+        g_odata[blockIdx.x] = sdata[0];<br/>
+}
+</pre>
+</td><td>
+<pre><font color="#dd0000">template &lt;unsigned int blockSize></font>
+__global__ void reduce5(int* g_odata, int* g_idata, int n)
+{
+    extern __shared__ int sdata[];<br/>
+    // each thread loads one element from global to shared mem
+    unsigned int tid = threadIdx.x;
+    unsigned int i = blockIdx.x*(blockDim.x*2) + threadIdx.x;<br/>
+    sdata[tid] = g_idata[i]+g_idata[i+blockDim.x];
+    __syncthreads();<br/>
+    <font color="#dd0000">if (blockSize >= 1024){
+        if (tid &lt; 512) {sdata[tid] += sdata[tid+512];} __syncthreads();}
+    if (blockSize >= 512){
+        if (tid &lt; 256) {sdata[tid] += sdata[tid+256];} __syncthreads();}
+    if (blockSize >= 256){
+        if (tid &lt; 128) {sdata[tid] += sdata[tid+128];} __syncthreads();}
+    if (blockSize >= 128){
+        if (tid &lt; 64) {sdata[tid] += sdata[tid+64];} __syncthreads();}<br/>
+     if (tid &lt; 32) warpReduce5&lt;blockSize>(sdata,tid);</font><br/>
+    // write result for this block to global mem
+    if (tid == 0)
+        g_odata[blockIdx.x] = sdata[0];<br/>
+}
+</pre>
+</td></tr><tr><td valign="top">
+主函数调用kernel
+<pre><font color="#dd0000">reduce4&lt;&lt;&lt; blocks/2, threads, smem_size>>>(g_odata, g_idata, n);</font>
+<pre></pre></pre></td><td>
+用以下条件选择替换主函数中对kernel的调用。(调用时blocks要注意是否需要除以2)
+<pre><font color="#dd0000">switch(threads)
+{
+    case 1024:
+        reduce5&lt;1024>&lt;&lt;&lt; blocks, threads, smem_size>>>(g_odata, g_idata, n);
+        break;
+    case 512:
+        reduce5&lt; 512>&lt;&lt;&lt; blocks, threads, smem_size>>>(g_odata, g_idata, n);
+        break;
+    case 256:
+        reduce5&lt; 256>&lt;&lt;&lt; blocks, threads, smem_size>>>(g_odata, g_idata, n);
+        break;
+    case 128:
+        reduce5&lt; 128>&lt;&lt;&lt; blocks, threads, smem_size>>>(g_odata, g_idata, n);
+        break;
+    case 64:
+        reduce5&lt;  64>&lt;&lt;&lt; blocks, threads, smem_size>>>(g_odata, g_idata, n);
+        break;
+    case 32:
+        reduce5&lt;  32>&lt;&lt;&lt; blocks, threads, smem_size>>>(g_odata, g_idata, n);
+        break;
+    case 16:
+        reduce5&lt;  16>&lt;&lt;&lt; blocks, threads, smem_size>>>(g_odata, g_idata, n);
+        break;
+    case 8:
+        reduce5&lt;   8>&lt;&lt;&lt; blocks, threads, smem_size>>>(g_odata, g_idata, n);
+        break;
+    case 4:
+        reduce5&lt;   4>&lt;&lt;&lt; blocks, threads, smem_size>>>(g_odata, g_idata, n);
+        break;
+    case 2:
+        reduce5&lt;   2>&lt;&lt;&lt; blocks, threads, smem_size>>>(g_odata, g_idata, n);
+        break;
+    case 1:
+        reduce5&lt;   1>&lt;&lt;&lt; blocks, threads, smem_size>>>(g_odata, g_idata, n);
+        break;
+}</font>
+</pre>
+</td></tr></tbody></table>
+<h2 id="优化7级联algorithm-cascading">优化7：级联（algorithm cascading）<a aria-hidden="true" tabindex="-1" href="#优化7级联algorithm-cascading" class="internal"> §</a></h2>
+<ul>
+<li>
+<p>基于Brent’s Theorem, Ref: <a href="https://stanford.edu/~rezab/dao/notes/lecture01/cme323_lec1.pdf" class="external"> Overview, Models of Computation, Brent’s Theorem</a>
+并行运算的复杂度由必须串行（前后相互依赖的计算）的复杂度和无依赖关系的计算并行后的复杂度共同决定</p>
+</li>
+<li>
+<p>需要对number of blocks和number of threads进行试验才能得到应为kernel配置的值。</p>
+</li>
+<li>
+<p>在RTX2070运行结果如下（单位：us）
+<img src="../../../1.theory/0.algorithm_basic/parallel_computing/zz.attachment/algorithm_cascading.png" width="auto" height="auto"/></p>
+<p>若将计算完全并行化，若尽可能多的配置，<span class="math math-inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align:-0.05ex;" xmlns="http://www.w3.org/2000/svg" width="4.05ex" height="2.005ex" role="img" focusable="false" viewBox="0 -864 1790.1 886" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><path id="MJX-1-TEX-N-31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path><path id="MJX-1-TEX-N-30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z"></path><path id="MJX-1-TEX-N-32" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msup"><g data-mml-node="mn"><use data-c="31" xlink:href="#MJX-1-TEX-N-31"></use><use data-c="30" xlink:href="#MJX-1-TEX-N-30" transform="translate(500,0)"></use></g><g data-mml-node="TeXAtom" transform="translate(1033,393.1) scale(0.707)" data-mjx-texclass="ORD"><g data-mml-node="mn"><use data-c="32" xlink:href="#MJX-1-TEX-N-32"></use><use data-c="32" xlink:href="#MJX-1-TEX-N-32" transform="translate(500,0)"></use></g></g></g></g></g></svg></mjx-container></span>需要将kernel配置为&lt;&lt;&lt;4096,1024>>>，耗时约为100us
+可以看出blocks应配置在128～1024之间，threads应配置在256～1024之间，耗时大约为上面的一半</p>
+</li>
+</ul>
+<table style="width:1245px;"><tbody><tr><th>Reduction 6</th><th>Reduction 7</th></tr><tr><td>
+<pre>template &lt;unsigned int blockSize>
+__global__ void reduce5(int* g_odata, int* g_idata, int n)
+{
+    extern __shared__ int sdata[];
+<pre><code>// each thread loads one element from global to shared mem
+unsigned int tid = threadIdx.x;
+unsigned int i = blockIdx.x*(blockDim.x*2) + threadIdx.x;
+
+
+
+
+&lt;font color=&quot;#dd0000&quot;>sdata[tid] = g_idata[i]+g_idata[i+blockDim.x];&lt;/font>
+__syncthreads();&lt;br />
+if (blockSize >= 1024){
+    if (tid &lt; 512) {sdata[tid] += sdata[tid+512];} __syncthreads();}
+if (blockSize >= 512){
+    if (tid &lt; 256) {sdata[tid] += sdata[tid+256];} __syncthreads();}
+if (blockSize >= 256){
+    if (tid &lt; 128) {sdata[tid] += sdata[tid+128];} __syncthreads();}
+if (blockSize >= 128){
+    if (tid &lt; 64) {sdata[tid] += sdata[tid+64];} __syncthreads();}
+	
+ if (tid &amp;lt; 32) warpReduce&amp;lt;blockSize>(sdata,tid);
+ 
+// write result for this block to global mem
+if (tid == 0)
+    g_odata[blockIdx.x] = sdata[0];
+	
+</code></pre>
+<p>}
+</p></pre><p></p>
+</td><td>
+<pre>template &lt;unsigned int blockSize>
+__global__ void reduce6(int* g_odata, int* g_idata, int n)
+{
+    extern __shared__ int sdata[];
+<pre><code>// each thread loads one element from global to shared mem
+unsigned int tid = threadIdx.x;
+unsigned int i = blockIdx.x*(blockDim.x*2) + tid;
+&lt;font color=&quot;#dd0000&quot;>unsigned int gridSize = blockSize*2*gridDim.x;
+sdata[tid]=0;
+
+while (i &lt; n)
+{sdata[tid] += g_idata[i]+g_idata[i+blockDim.x]; i+= gridSize;}&lt;/font>
+__syncthreads();&lt;br />
+if (blockSize >= 1024){
+    if (tid &lt; 512) {sdata[tid] += sdata[tid+512];} __syncthreads();}
+if (blockSize >= 512){
+    if (tid &lt; 256) {sdata[tid] += sdata[tid+256];} __syncthreads();}
+if (blockSize >= 256){
+    if (tid &lt; 128) {sdata[tid] += sdata[tid+128];} __syncthreads();}
+if (blockSize >= 128){
+    if (tid &lt; 64) {sdata[tid] += sdata[tid+64];} __syncthreads();}
+	
+if (tid &lt; 32) warpReduce6&amp;lt;blockSize>(sdata,tid);&lt;br />
+// write result for this block to global mem
+if (tid == 0)
+    g_odata[blockIdx.x] = sdata[0];&lt;br />
+</code></pre>
+<p>}
+</p></pre><p></p>
+</td></tr><tr><td>
+在调用kernel前配置：
+<pre><font color="#dd0000">int blocksize = 1024;
+int gridsize = (len+blocksize-1)/blocksize;</font>
+</pre>
+</td><td>
+在调用kernel前配置：
+<pre><font color="#dd0000">int blocksize = 256;
+int gridsize = 256;</font>
+</pre>
+</td></tr></tbody></table>
+<h2 id="实现与测试">实现与测试<a aria-hidden="true" tabindex="-1" href="#实现与测试" class="internal"> §</a></h2>
+<h3 id="函数实现">函数实现<a aria-hidden="true" tabindex="-1" href="#函数实现" class="internal"> §</a></h3>
+<ul>
+<li>Slides中数据类型为int，填充shared memory时不做越界检查。</li>
+<li>官方实现在“6_Advanced/reduction”文件夹中</li>
+<li>官方实现中的数据类型采用了template，支持的数据类型为int，float和double
+<ul>
+<li>C++中int为4 byte（-2^31~2^31-1），测试求和时最大元素不应超过1&lt;&lt;15，否则累积和会超过int最大值</li>
+<li>测试时尽量避免使用浮点数进行测试，如果用GPU将数据分组相加，再将几组数据用CPU进行求和，可能会因为浮点数精度问题造成误差（如果数量很大，如6k个数相加）
+对此问题的具体测试方法：将整数替换为浮点数，计算<span class="math math-inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align:-2.366ex;" xmlns="http://www.w3.org/2000/svg" width="3.754ex" height="5.449ex" role="img" focusable="false" viewBox="0 -1362.5 1659.3 2408.5" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><path id="MJX-2-TEX-SO-2211" d="M61 748Q64 750 489 750H913L954 640Q965 609 976 579T993 533T999 516H979L959 517Q936 579 886 621T777 682Q724 700 655 705T436 710H319Q183 710 183 709Q186 706 348 484T511 259Q517 250 513 244L490 216Q466 188 420 134T330 27L149 -187Q149 -188 362 -188Q388 -188 436 -188T506 -189Q679 -189 778 -162T936 -43Q946 -27 959 6H999L913 -249L489 -250Q65 -250 62 -248Q56 -246 56 -239Q56 -234 118 -161Q186 -81 245 -11L428 206Q428 207 242 462L57 717L56 728Q56 744 61 748Z"></path><path id="MJX-2-TEX-I-1D456" d="M184 600Q184 624 203 642T247 661Q265 661 277 649T290 619Q290 596 270 577T226 557Q211 557 198 567T184 600ZM21 287Q21 295 30 318T54 369T98 420T158 442Q197 442 223 419T250 357Q250 340 236 301T196 196T154 83Q149 61 149 51Q149 26 166 26Q175 26 185 29T208 43T235 78T260 137Q263 149 265 151T282 153Q302 153 302 143Q302 135 293 112T268 61T223 11T161 -11Q129 -11 102 10T74 74Q74 91 79 106T122 220Q160 321 166 341T173 380Q173 404 156 404H154Q124 404 99 371T61 287Q60 286 59 284T58 281T56 279T53 278T49 278T41 278H27Q21 284 21 287Z"></path><path id="MJX-2-TEX-N-3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path><path id="MJX-2-TEX-N-31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path><path id="MJX-2-TEX-I-1D45B" d="M21 287Q22 293 24 303T36 341T56 388T89 425T135 442Q171 442 195 424T225 390T231 369Q231 367 232 367L243 378Q304 442 382 442Q436 442 469 415T503 336T465 179T427 52Q427 26 444 26Q450 26 453 27Q482 32 505 65T540 145Q542 153 560 153Q580 153 580 145Q580 144 576 130Q568 101 554 73T508 17T439 -10Q392 -10 371 17T350 73Q350 92 386 193T423 345Q423 404 379 404H374Q288 404 229 303L222 291L189 157Q156 26 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 112 180T152 343Q153 348 153 366Q153 405 129 405Q91 405 66 305Q60 285 60 284Q58 278 41 278H27Q21 284 21 287Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="munderover"><g data-mml-node="mo" transform="translate(45.8,0)"><use data-c="2211" xlink:href="#MJX-2-TEX-SO-2211"></use></g><g data-mml-node="TeXAtom" transform="translate(0,-887.9) scale(0.707)" data-mjx-texclass="ORD"><g data-mml-node="mi"><use data-c="1D456" xlink:href="#MJX-2-TEX-I-1D456"></use></g><g data-mml-node="mo" transform="translate(345,0)"><use data-c="3D" xlink:href="#MJX-2-TEX-N-3D"></use></g><g data-mml-node="mn" transform="translate(1123,0)"><use data-c="31" xlink:href="#MJX-2-TEX-N-31"></use></g></g><g data-mml-node="TeXAtom" transform="translate(361.7,950) scale(0.707)" data-mjx-texclass="ORD"><g data-mml-node="mi"><use data-c="1D45B" xlink:href="#MJX-2-TEX-I-1D45B"></use></g></g></g><g data-mml-node="mi" transform="translate(1314.3,0)"><use data-c="1D456" xlink:href="#MJX-2-TEX-I-1D456"></use></g></g></g></svg></mjx-container></span>，大约会在5000~6000之间出现明显的误差（出现在n=5795时，blockDim=&lt;1024>，gridDim=&lt;6>，用GPU求得block内的总和后用CPU对6个分组的和再进行求和，CPU与GPU误差为2）</li>
+</ul>
+</li>
+</ul>
+<h3 id="将问题分层处理">将问题分层处理<a aria-hidden="true" tabindex="-1" href="#将问题分层处理" class="internal"> §</a></h3>
+<ul>
+<li>
+<p>Slides第5页提供的建议：递归调用kernel（实现参考Ref: <a href="http://developer.download.nvidia.com/assets/cuda/files/CUDADownloads/TechBrief_Dynamic_Parallelism_in_CUDA.pdf" class="external">Dynamic parallelism in CUDA</a>）</p>
+<blockquote>
+<p>Recursive kernel invocation</p>
+</blockquote>
+<p>但是在slides中展示的kernel代码并不包含递归部分</p>
+</li>
+<li>
+<p>官方例程的处理办法：迭代
+在待求和的元素数量大于cpuFinalThreshold时，每次重新计算block和thread数，将d_odata拷入d_intermediatesum作为新的输入，再调用kernel。</p>
+<div data-rehype-pretty-code-fragment><pre style="background-color:var(--shiki-color-background);" tabindex="0" data-language="cpp" data-theme="default"><code data-language="cpp" data-theme="default"><span data-line><span style="color:var(--shiki-token-keyword);">while</span><span style="color:var(--shiki-color-text);"> (s </span><span style="color:var(--shiki-token-keyword);">></span><span style="color:var(--shiki-color-text);"> cpuFinalThreshold) {</span></span>
+<span data-line><span style="color:var(--shiki-color-text);">	</span><span style="color:var(--shiki-token-keyword);">int</span><span style="color:var(--shiki-color-text);"> threads </span><span style="color:var(--shiki-token-keyword);">=</span><span style="color:var(--shiki-color-text);"> </span><span style="color:var(--shiki-token-constant);">0</span><span style="color:var(--shiki-token-punctuation);">,</span><span style="color:var(--shiki-color-text);"> blocks </span><span style="color:var(--shiki-token-keyword);">=</span><span style="color:var(--shiki-color-text);"> </span><span style="color:var(--shiki-token-constant);">0</span><span style="color:var(--shiki-color-text);">;</span></span>
+<span data-line><span style="color:var(--shiki-color-text);">	</span><span style="color:var(--shiki-token-function);">getNumBlocksAndThreads</span><span style="color:var(--shiki-color-text);">(kernel</span><span style="color:var(--shiki-token-punctuation);">,</span><span style="color:var(--shiki-color-text);"> s</span><span style="color:var(--shiki-token-punctuation);">,</span><span style="color:var(--shiki-color-text);"> maxBlocks</span><span style="color:var(--shiki-token-punctuation);">,</span><span style="color:var(--shiki-color-text);"> maxThreads</span><span style="color:var(--shiki-token-punctuation);">,</span><span style="color:var(--shiki-color-text);"> blocks</span><span style="color:var(--shiki-token-punctuation);">,</span></span>
+<span data-line><span style="color:var(--shiki-color-text);">						   threads);</span></span>
+<span data-line><span style="color:var(--shiki-color-text);">	</span><span style="color:var(--shiki-token-function);">checkCudaErrors</span><span style="color:var(--shiki-color-text);">(</span><span style="color:var(--shiki-token-function);">cudaMemcpy</span><span style="color:var(--shiki-color-text);">(d_intermediateSums</span><span style="color:var(--shiki-token-punctuation);">,</span><span style="color:var(--shiki-color-text);"> d_odata</span><span style="color:var(--shiki-token-punctuation);">,</span><span style="color:var(--shiki-color-text);"> s </span><span style="color:var(--shiki-token-keyword);">*</span><span style="color:var(--shiki-color-text);"> </span><span style="color:var(--shiki-token-keyword);">sizeof</span><span style="color:var(--shiki-color-text);">(T)</span><span style="color:var(--shiki-token-punctuation);">,</span></span>
+<span data-line><span style="color:var(--shiki-color-text);">							   cudaMemcpyDeviceToDevice));</span></span>
+<span data-line><span style="color:var(--shiki-color-text);">	</span><span style="color:var(--shiki-token-function);">reduce</span><span style="color:var(--shiki-color-text);">&lt;</span><span style="color:var(--shiki-token-function);">T</span><span style="color:var(--shiki-color-text);">>(s</span><span style="color:var(--shiki-token-punctuation);">,</span><span style="color:var(--shiki-color-text);"> threads</span><span style="color:var(--shiki-token-punctuation);">,</span><span style="color:var(--shiki-color-text);"> blocks</span><span style="color:var(--shiki-token-punctuation);">,</span><span style="color:var(--shiki-color-text);"> kernel</span><span style="color:var(--shiki-token-punctuation);">,</span><span style="color:var(--shiki-color-text);"> d_intermediateSums</span><span style="color:var(--shiki-token-punctuation);">,</span><span style="color:var(--shiki-color-text);"> d_odata);</span></span>
+<span data-line> </span>
+<span data-line><span style="color:var(--shiki-color-text);">	</span><span style="color:var(--shiki-token-keyword);">if</span><span style="color:var(--shiki-color-text);"> (kernel </span><span style="color:var(--shiki-token-keyword);">&lt;</span><span style="color:var(--shiki-color-text);"> </span><span style="color:var(--shiki-token-constant);">3</span><span style="color:var(--shiki-color-text);">) {</span></span>
+<span data-line><span style="color:var(--shiki-color-text);">	  s </span><span style="color:var(--shiki-token-keyword);">=</span><span style="color:var(--shiki-color-text);"> (s </span><span style="color:var(--shiki-token-keyword);">+</span><span style="color:var(--shiki-color-text);"> threads </span><span style="color:var(--shiki-token-keyword);">-</span><span style="color:var(--shiki-color-text);"> </span><span style="color:var(--shiki-token-constant);">1</span><span style="color:var(--shiki-color-text);">) </span><span style="color:var(--shiki-token-keyword);">/</span><span style="color:var(--shiki-color-text);"> threads;</span></span>
+<span data-line><span style="color:var(--shiki-color-text);">	} </span><span style="color:var(--shiki-token-keyword);">else</span><span style="color:var(--shiki-color-text);"> {</span></span>
+<span data-line><span style="color:var(--shiki-color-text);">	  s </span><span style="color:var(--shiki-token-keyword);">=</span><span style="color:var(--shiki-color-text);"> (s </span><span style="color:var(--shiki-token-keyword);">+</span><span style="color:var(--shiki-color-text);"> (threads </span><span style="color:var(--shiki-token-keyword);">*</span><span style="color:var(--shiki-color-text);"> </span><span style="color:var(--shiki-token-constant);">2</span><span style="color:var(--shiki-color-text);"> </span><span style="color:var(--shiki-token-keyword);">-</span><span style="color:var(--shiki-color-text);"> </span><span style="color:var(--shiki-token-constant);">1</span><span style="color:var(--shiki-color-text);">)) </span><span style="color:var(--shiki-token-keyword);">/</span><span style="color:var(--shiki-color-text);"> (threads </span><span style="color:var(--shiki-token-keyword);">*</span><span style="color:var(--shiki-color-text);"> </span><span style="color:var(--shiki-token-constant);">2</span><span style="color:var(--shiki-color-text);">);</span></span>
+<span data-line><span style="color:var(--shiki-color-text);">	}</span></span>
+<span data-line><span style="color:var(--shiki-color-text);">  }</span></span></code></pre></div>
+</li>
+</ul>
+<h3 id="测试参数与方法">测试参数与方法<a aria-hidden="true" tabindex="-1" href="#测试参数与方法" class="internal"> §</a></h3>
+<ul>
+<li>Slides中提到的测试参数：
+<ul>
+<li>GFLOP/s: for compute-bound kernels（因为sum reduction理论上操作只有1 flop per element loaded，所以没有检验这个参数）</li>
+<li>Bandwidth: for memory-bound kernels</li>
+<li>kernel执行时间（<span class="math math-inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align:0;" xmlns="http://www.w3.org/2000/svg" width="2.919ex" height="1.887ex" role="img" focusable="false" viewBox="0 -833.9 1290.1 833.9" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><path id="MJX-3-TEX-N-32" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msup"><g data-mml-node="mn"><use data-c="32" xlink:href="#MJX-3-TEX-N-32"></use></g><g data-mml-node="TeXAtom" transform="translate(533,363) scale(0.707)" data-mjx-texclass="ORD"><g data-mml-node="mn"><use data-c="32" xlink:href="#MJX-3-TEX-N-32"></use><use data-c="32" xlink:href="#MJX-3-TEX-N-32" transform="translate(500,0)"></use></g></g></g></g></g></svg></mjx-container></span>ints，好像求出的和会越界）</li>
+<li>参数获取方法参考<a href="../../../4.software/programming_language/gpu_programming_overview#metrics" class="internal" data-slug="4.software/programming_language/gpu_programming_overview">性能调试-使用代码进行衡量</a>
+Ref: <a href="https://developer.nvidia.com/blog/how-implement-performance-metrics-cuda-cc/" class="external">How to Implement Performance Metrics in CUDA C/C++</a></li>
+</ul>
+</li>
+<li>官方示例
+<ul>
+<li>使用了<code>cuda-samples/Common/helper_timer.h</code>中的sdkCreateTimer，sdkStartTimer和sdkStopTimer</li>
+</ul>
+</li>
+<li>其它方式：cudaEvent
+<ul>
+<li>cudaEventCreate(&amp;start)</li>
+<li>cudaEventCreate(&amp;stop)</li>
+<li>cudaEventRecord(start, 0);</li>
+<li>cudaEventRecord(stop, 0);</li>
+<li>cudaEventSynchronize(stop);</li>
+<li>cudaEventElapsedTime(&amp;time, start, stop);</li>
+</ul>
+</li>
+<li>采用系统计时应在<code>cudaDeviceSynchronize()</code>后再停止计时，否则只计入了kernel启动时间</li>
+</ul>
+<h3 id="测试结果">测试结果<a aria-hidden="true" tabindex="-1" href="#测试结果" class="internal"> §</a></h3>
+<ul>
+<li>
+<p>电脑配置：CPU i5-6600K，内存 32GB @ 2133Mhz，显卡RTX 2070 8GB</p>
+</li>
+<li>
+<p>结果</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Method</th><th>Time</th><th>step<br/>speed up</th><th>cumulative<br/>speed up</th><th>ref step<br/>speed up</th><th>ref cumulative<br/>speed up</th></tr></thead><tbody><tr><td>CPU</td><td>0.010060 s</td><td></td><td></td><td></td><td></td></tr><tr><td>Reduction 1</td><td>0.000734 s</td><td>standard</td><td></td><td></td><td></td></tr><tr><td>Reduction 2</td><td>0.000486 s</td><td>1.51x</td><td>1.51x</td><td>2.33x</td><td>2.33x</td></tr><tr><td>Reduction 3</td><td>0.000261 s</td><td>1.86x</td><td>2.81x</td><td>2.01x</td><td>4.68x</td></tr><tr><td>Reduction 4</td><td>0.000152 s</td><td>1.72x</td><td>4.83x</td><td>1.78x</td><td>8.34x</td></tr><tr><td>Reduction 5</td><td>0.000120 s</td><td>1.27x</td><td>6.12x</td><td>1.8x</td><td>15.01x</td></tr><tr><td>Reduction 6</td><td>0.000115 s</td><td>1.04x</td><td>6.38x</td><td>1.41x</td><td>21.16x</td></tr><tr><td>Reduction 7</td><td>0.000059 s</td><td>1.95x</td><td>12.44x</td><td>1.42x</td><td>30.04x</td></tr></tbody></table>
+</li>
+</ul><style>
+mjx-container[jax=&quot;SVG&quot;] {
+  direction: ltr;
+}
+
+mjx-container[jax=&quot;SVG&quot;] > svg {
+  overflow: visible;
+  min-height: 1px;
+  min-width: 1px;
+}
+
+mjx-container[jax=&quot;SVG&quot;] > svg a {
+  fill: blue;
+  stroke: blue;
+}
+
+mjx-container[jax=&quot;SVG&quot;][display=&quot;true&quot;] {
+  display: block;
+  text-align: center;
+  margin: 1em 0;
+}
+
+mjx-container[jax=&quot;SVG&quot;][display=&quot;true&quot;][width=&quot;full&quot;] {
+  display: flex;
+}
+
+mjx-container[jax=&quot;SVG&quot;][justify=&quot;left&quot;] {
+  text-align: left;
+}
+
+mjx-container[jax=&quot;SVG&quot;][justify=&quot;right&quot;] {
+  text-align: right;
+}
+
+g[data-mml-node=&quot;merror&quot;] > g {
+  fill: red;
+  stroke: red;
+}
+
+g[data-mml-node=&quot;merror&quot;] > rect[data-background] {
+  fill: yellow;
+  stroke: none;
+}
+
+g[data-mml-node=&quot;mtable&quot;] > line[data-line], svg[data-table] > g > line[data-line] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node=&quot;mtable&quot;] > rect[data-frame], svg[data-table] > g > rect[data-frame] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node=&quot;mtable&quot;] > .mjx-dashed, svg[data-table] > g > .mjx-dashed {
+  stroke-dasharray: 140;
+}
+
+g[data-mml-node=&quot;mtable&quot;] > .mjx-dotted, svg[data-table] > g > .mjx-dotted {
+  stroke-linecap: round;
+  stroke-dasharray: 0,140;
+}
+
+g[data-mml-node=&quot;mtable&quot;] > g > svg {
+  overflow: visible;
+}
+
+[jax=&quot;SVG&quot;] mjx-tool {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+[jax=&quot;SVG&quot;] mjx-tool > mjx-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+mjx-tool > mjx-tip {
+  display: inline-block;
+  padding: .2em;
+  border: 1px solid #888;
+  font-size: 70%;
+  background-color: #F8F8F8;
+  color: black;
+  box-shadow: 2px 2px 5px #AAAAAA;
+}
+
+g[data-mml-node=&quot;maction&quot;][data-toggle] {
+  cursor: pointer;
+}
+
+mjx-status {
+  display: block;
+  position: fixed;
+  left: 1em;
+  bottom: 1em;
+  min-width: 25%;
+  padding: .2em .4em;
+  border: 1px solid #888;
+  font-size: 90%;
+  background-color: #F8F8F8;
+  color: black;
+}
+
+foreignObject[data-mjx-xml] {
+  font-family: initial;
+  line-height: normal;
+  overflow: visible;
+}
+
+mjx-container[jax=&quot;SVG&quot;] path[data-c], mjx-container[jax=&quot;SVG&quot;] use[data-c] {
+  stroke-width: 3;
+}
+</style></article></div><div class="right sidebar"><div class="toc desktop-only"><button type="button" id="toc"><h3>Table of Contents</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="toc-content"><ul class="overflow"><li class="depth-0"><a href="#parallel-reduction" data-for="parallel-reduction">Parallel Reduction</a></li><li class="depth-1"><a href="#优化的核心问题" data-for="优化的核心问题">优化的核心问题</a></li><li class="depth-1"><a href="#优化1与2减小warp内部线程间的差异替换求余运算符" data-for="优化1与2减小warp内部线程间的差异替换求余运算符">优化1与2：减小warp内部线程间的差异，替换求余&quot;%&quot;运算符</a></li><li class="depth-1"><a href="#优化3shared-memory-bank冲突" data-for="优化3shared-memory-bank冲突">优化3：shared memory bank冲突</a></li><li class="depth-1"><a href="#优化4初始化赋值时完成一次加法" data-for="优化4初始化赋值时完成一次加法">优化4：初始化赋值时完成一次加法</a></li><li class="depth-1"><a href="#优化5部分循环展开" data-for="优化5部分循环展开">优化5：部分循环展开</a></li><li class="depth-1"><a href="#优化6使用c模板从而展开全部循环" data-for="优化6使用c模板从而展开全部循环">优化6：使用c++模板从而展开全部循环</a></li><li class="depth-1"><a href="#优化7级联algorithm-cascading" data-for="优化7级联algorithm-cascading">优化7：级联（algorithm cascading）</a></li><li class="depth-1"><a href="#实现与测试" data-for="实现与测试">实现与测试</a></li><li class="depth-2"><a href="#函数实现" data-for="函数实现">函数实现</a></li><li class="depth-2"><a href="#将问题分层处理" data-for="将问题分层处理">将问题分层处理</a></li><li class="depth-2"><a href="#测试参数与方法" data-for="测试参数与方法">测试参数与方法</a></li><li class="depth-2"><a href="#测试结果" data-for="测试结果">测试结果</a></li></ul></div></div><div class="backlinks"><h3>Backlinks</h3><ul class="overflow"><li><a href="../../../4.software/programming_language/gpu_programming_overview" class="internal">gpu_programming_overview</a></li></ul></div></div></div><footer><hr/><p>Created with <a href="https://quartz.jzhao.xyz/">Quartz v4.1.0</a>, © 2026</p><ul><li><a href="https://github.com/jackyzha0/quartz">GitHub</a></li><li><a href="https://discord.gg/cRFFHYye7t">Discord Community</a></li></ul></footer></div></body><script type="application/javascript">// quartz/components/scripts/quartz/components/scripts/callout.inline.ts
+function toggleCallout() {
+  const outerBlock = this.parentElement;
+  outerBlock.classList.toggle(`is-collapsed`);
+  const collapsed = outerBlock.classList.contains(`is-collapsed`);
+  const height = collapsed ? this.scrollHeight : outerBlock.scrollHeight;
+  outerBlock.style.maxHeight = height + `px`;
+  let current = outerBlock;
+  let parent = outerBlock.parentElement;
+  while (parent) {
+    if (!parent.classList.contains(`callout`)) {
+      return;
+    }
+    const collapsed2 = parent.classList.contains(`is-collapsed`);
+    const height2 = collapsed2 ? parent.scrollHeight : parent.scrollHeight + current.scrollHeight;
+    parent.style.maxHeight = height2 + `px`;
+    current = parent;
+    parent = parent.parentElement;
+  }
+}
+function setupCallout() {
+  const collapsible = document.getElementsByClassName(
+    `callout is-collapsible`
+  );
+  for (const div of collapsible) {
+    const title = div.firstElementChild;
+    if (title) {
+      title.removeEventListener(`click`, toggleCallout);
+      title.addEventListener(`click`, toggleCallout);
+      const collapsed = div.classList.contains(`is-collapsed`);
+      const height = collapsed ? title.scrollHeight : div.scrollHeight;
+      div.style.maxHeight = height + `px`;
+    }
+  }
+}
+document.addEventListener(`nav`, setupCallout);
+window.addEventListener(`resize`, setupCallout);
+</script><script type="module">
+          import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.esm.min.mjs';
+          const darkMode = document.documentElement.getAttribute('saved-theme') === 'dark'
+          mermaid.initialize({
+            startOnLoad: false,
+            securityLevel: 'loose',
+            theme: darkMode ? 'dark' : 'default'
+          });
+          document.addEventListener('nav', async () => {
+            await mermaid.run({
+              querySelector: '.mermaid'
+            })
+          });
+          </script><script type="application/javascript">
+          const socket = new WebSocket('ws://localhost:3001')
+          socket.addEventListener('message', () => document.location.reload())
+        </script><script src="../../../postscript.js" type="module"></script></html>
