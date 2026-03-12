@@ -1,979 +1,979 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml"><url>
-    <loc>https://zhyma.github.io/0.paper/cv/deformable</loc>
+    <loc>https://ork-tech.github.io/0.paper/cv/deformable</loc>
     <lastmod>2026-03-11T19:29:41.794Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/cv/dlo_detection</loc>
+    <loc>https://ork-tech.github.io/0.paper/cv/dlo_detection</loc>
     <lastmod>2026-03-11T19:29:41.801Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/cv/segmentation/segment_w_robot</loc>
+    <loc>https://ork-tech.github.io/0.paper/cv/segmentation/segment_w_robot</loc>
     <lastmod>2026-03-11T19:29:41.826Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/cv/segmentation/segmentation_general</loc>
+    <loc>https://ork-tech.github.io/0.paper/cv/segmentation/segmentation_general</loc>
     <lastmod>2026-03-11T19:29:41.814Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/cv/segmentation/segmentation_semantic</loc>
+    <loc>https://ork-tech.github.io/0.paper/cv/segmentation/segmentation_semantic</loc>
     <lastmod>2026-03-11T19:29:41.820Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/game_theory/security_game</loc>
+    <loc>https://ork-tech.github.io/0.paper/game_theory/security_game</loc>
     <lastmod>2026-03-11T19:29:41.847Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/game_theory/stackelberg</loc>
+    <loc>https://ork-tech.github.io/0.paper/game_theory/stackelberg</loc>
     <lastmod>2026-03-11T19:29:41.854Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/ground_vehicle/vehicle_control</loc>
+    <loc>https://ork-tech.github.io/0.paper/ground_vehicle/vehicle_control</loc>
     <lastmod>2026-03-11T19:29:41.898Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/ground_vehicle/vehicle_simulation</loc>
+    <loc>https://ork-tech.github.io/0.paper/ground_vehicle/vehicle_simulation</loc>
     <lastmod>2026-03-11T19:29:41.898Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/interesting_robot_form</loc>
+    <loc>https://ork-tech.github.io/0.paper/interesting_robot_form</loc>
     <lastmod>2026-03-11T19:29:41.730Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/machine_learning_general/clustering</loc>
+    <loc>https://ork-tech.github.io/0.paper/machine_learning_general/clustering</loc>
     <lastmod>2026-03-11T19:29:41.913Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/machine_learning_general/rl/mdp_type</loc>
+    <loc>https://ork-tech.github.io/0.paper/machine_learning_general/rl/mdp_type</loc>
     <lastmod>2026-03-11T19:29:41.930Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/machine_learning_general/rl/model_similarity</loc>
+    <loc>https://ork-tech.github.io/0.paper/machine_learning_general/rl/model_similarity</loc>
     <lastmod>2026-03-11T19:29:41.945Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/machine_learning_general/rl/reward_shaping</loc>
+    <loc>https://ork-tech.github.io/0.paper/machine_learning_general/rl/reward_shaping</loc>
     <lastmod>2026-03-11T19:29:41.947Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/machine_learning_general/rl/rl_applications</loc>
+    <loc>https://ork-tech.github.io/0.paper/machine_learning_general/rl/rl_applications</loc>
     <lastmod>2026-03-11T19:29:41.947Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/machine_learning_general/rl/rl_methods</loc>
+    <loc>https://ork-tech.github.io/0.paper/machine_learning_general/rl/rl_methods</loc>
     <lastmod>2026-03-11T19:29:41.964Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/machine_learning_general/rl/rl_review</loc>
+    <loc>https://ork-tech.github.io/0.paper/machine_learning_general/rl/rl_review</loc>
     <lastmod>2026-03-11T19:29:41.968Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/manipulation/collision_avoidance</loc>
+    <loc>https://ork-tech.github.io/0.paper/manipulation/collision_avoidance</loc>
     <lastmod>2026-03-11T19:29:42.032Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/manipulation/deformable_object/deformable_linear_object/0.dlo_overview</loc>
+    <loc>https://ork-tech.github.io/0.paper/manipulation/deformable_object/deformable_linear_object/0.dlo_overview</loc>
     <lastmod>2026-03-11T19:29:42.106Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/manipulation/deformable_object/deformable_linear_object/dlo_dynamic_manipulation</loc>
+    <loc>https://ork-tech.github.io/0.paper/manipulation/deformable_object/deformable_linear_object/dlo_dynamic_manipulation</loc>
     <lastmod>2026-03-11T19:29:42.113Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/manipulation/deformable_object/deformable_linear_object/dlo_quasi_static_manipulation/0.dlo_quasi_static_manipulation</loc>
+    <loc>https://ork-tech.github.io/0.paper/manipulation/deformable_object/deformable_linear_object/dlo_quasi_static_manipulation/0.dlo_quasi_static_manipulation</loc>
     <lastmod>2026-03-11T19:29:42.130Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/manipulation/deformable_object/deformable_linear_object/dlo_quasi_static_manipulation/dlo_knot</loc>
+    <loc>https://ork-tech.github.io/0.paper/manipulation/deformable_object/deformable_linear_object/dlo_quasi_static_manipulation/dlo_knot</loc>
     <lastmod>2026-03-11T19:29:42.130Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/manipulation/deformable_object/deformable_linear_object/dlo_quasi_static_manipulation/dlo_route</loc>
+    <loc>https://ork-tech.github.io/0.paper/manipulation/deformable_object/deformable_linear_object/dlo_quasi_static_manipulation/dlo_route</loc>
     <lastmod>2026-03-11T19:29:42.147Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/manipulation/deformable_object/deformable_linear_object/dlo_quasi_static_manipulation/dlo_shape</loc>
+    <loc>https://ork-tech.github.io/0.paper/manipulation/deformable_object/deformable_linear_object/dlo_quasi_static_manipulation/dlo_shape</loc>
     <lastmod>2026-03-11T19:29:42.147Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/manipulation/deformable_object/deformable_linear_object/dlo_simulation</loc>
+    <loc>https://ork-tech.github.io/0.paper/manipulation/deformable_object/deformable_linear_object/dlo_simulation</loc>
     <lastmod>2026-03-11T19:29:42.113Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/manipulation/deformable_object/deformable_object</loc>
+    <loc>https://ork-tech.github.io/0.paper/manipulation/deformable_object/deformable_object</loc>
     <lastmod>2026-03-11T19:29:42.083Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/manipulation/grasping</loc>
+    <loc>https://ork-tech.github.io/0.paper/manipulation/grasping</loc>
     <lastmod>2026-03-11T19:29:42.037Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/manipulation/interactive_perception</loc>
+    <loc>https://ork-tech.github.io/0.paper/manipulation/interactive_perception</loc>
     <lastmod>2026-03-11T19:29:42.043Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/manipulation/mani_w_found_model</loc>
+    <loc>https://ork-tech.github.io/0.paper/manipulation/mani_w_found_model</loc>
     <lastmod>2026-03-11T19:29:42.062Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/manipulation/mani_w_spatial_relation</loc>
+    <loc>https://ork-tech.github.io/0.paper/manipulation/mani_w_spatial_relation</loc>
     <lastmod>2026-03-11T19:29:42.069Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/manipulation/manipulation</loc>
+    <loc>https://ork-tech.github.io/0.paper/manipulation/manipulation</loc>
     <lastmod>2026-03-11T19:29:42.049Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/manipulation/manipulation_overview</loc>
+    <loc>https://ork-tech.github.io/0.paper/manipulation/manipulation_overview</loc>
     <lastmod>2026-03-11T19:29:42.055Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/manipulation/redundant_manipulators</loc>
+    <loc>https://ork-tech.github.io/0.paper/manipulation/redundant_manipulators</loc>
     <lastmod>2026-03-11T19:29:42.069Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/manipulation/tamp</loc>
+    <loc>https://ork-tech.github.io/0.paper/manipulation/tamp</loc>
     <lastmod>2026-03-11T19:29:42.080Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/mpc/MPC-application</loc>
+    <loc>https://ork-tech.github.io/0.paper/mpc/MPC-application</loc>
     <lastmod>2026-03-11T19:29:42.332Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/mpc/MPC-basic</loc>
+    <loc>https://ork-tech.github.io/0.paper/mpc/MPC-basic</loc>
     <lastmod>2026-03-11T19:29:42.348Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/mpc/RL-&-MPC-reviews</loc>
+    <loc>https://ork-tech.github.io/0.paper/mpc/RL-&-MPC-reviews</loc>
     <lastmod>2026-03-11T19:29:42.356Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/mpc/RL-&-MPC</loc>
+    <loc>https://ork-tech.github.io/0.paper/mpc/RL-&-MPC</loc>
     <lastmod>2026-03-11T19:29:42.369Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/ontology</loc>
+    <loc>https://ork-tech.github.io/0.paper/ontology</loc>
     <lastmod>2026-03-11T19:29:41.730Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/parallel_computing/GPU-Performance</loc>
+    <loc>https://ork-tech.github.io/0.paper/parallel_computing/GPU-Performance</loc>
     <lastmod>2026-03-11T19:29:42.409Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/parallel_computing/gpu_and_dp</loc>
+    <loc>https://ork-tech.github.io/0.paper/parallel_computing/gpu_and_dp</loc>
     <lastmod>2026-03-11T19:29:42.421Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/plan_w_preference</loc>
+    <loc>https://ork-tech.github.io/0.paper/plan_w_preference</loc>
     <lastmod>2026-03-11T19:29:41.739Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/pneumatic_actuator</loc>
+    <loc>https://ork-tech.github.io/0.paper/pneumatic_actuator</loc>
     <lastmod>2026-03-11T19:29:41.748Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/representation_learning/konidaris_jair2018</loc>
+    <loc>https://ork-tech.github.io/0.paper/representation_learning/konidaris_jair2018</loc>
     <lastmod>2026-03-11T19:29:42.516Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/representation_learning/multimodal_learning</loc>
+    <loc>https://ork-tech.github.io/0.paper/representation_learning/multimodal_learning</loc>
     <lastmod>2026-03-11T19:29:42.523Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/representation_learning/symbolic_learning</loc>
+    <loc>https://ork-tech.github.io/0.paper/representation_learning/symbolic_learning</loc>
     <lastmod>2026-03-11T19:29:42.531Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/simulation</loc>
+    <loc>https://ork-tech.github.io/0.paper/simulation</loc>
     <lastmod>2026-03-11T19:29:41.748Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/tactile</loc>
+    <loc>https://ork-tech.github.io/0.paper/tactile</loc>
     <lastmod>2026-03-11T19:29:41.759Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/task_planning</loc>
+    <loc>https://ork-tech.github.io/0.paper/task_planning</loc>
     <lastmod>2026-03-11T19:29:41.763Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/topological_spatial_relation</loc>
+    <loc>https://ork-tech.github.io/0.paper/topological_spatial_relation</loc>
     <lastmod>2026-03-11T19:29:41.771Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/uncategorized</loc>
+    <loc>https://ork-tech.github.io/0.paper/uncategorized</loc>
     <lastmod>2026-03-11T19:29:41.771Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/0.paper/vlm</loc>
+    <loc>https://ork-tech.github.io/0.paper/vlm</loc>
     <lastmod>2026-03-11T19:29:41.782Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/0.algorithm_basic/algorithm_overview</loc>
+    <loc>https://ork-tech.github.io/1.theory/0.algorithm_basic/algorithm_overview</loc>
     <lastmod>2026-03-11T19:29:42.895Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/0.algorithm_basic/classifier</loc>
+    <loc>https://ork-tech.github.io/1.theory/0.algorithm_basic/classifier</loc>
     <lastmod>2026-03-11T19:29:42.900Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/0.algorithm_basic/distance/distance</loc>
+    <loc>https://ork-tech.github.io/1.theory/0.algorithm_basic/distance/distance</loc>
     <lastmod>2026-03-11T19:29:42.914Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/0.algorithm_basic/dynamic_programming/dynamic_programming_overview</loc>
+    <loc>https://ork-tech.github.io/1.theory/0.algorithm_basic/dynamic_programming/dynamic_programming_overview</loc>
     <lastmod>2026-03-11T19:29:42.960Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/0.algorithm_basic/dynamic_programming/matrix_chain_product</loc>
+    <loc>https://ork-tech.github.io/1.theory/0.algorithm_basic/dynamic_programming/matrix_chain_product</loc>
     <lastmod>2026-03-11T19:29:42.965Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/0.algorithm_basic/filter/filter_basic</loc>
+    <loc>https://ork-tech.github.io/1.theory/0.algorithm_basic/filter/filter_basic</loc>
     <lastmod>2026-03-11T19:29:43.009Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/0.algorithm_basic/filter/kalman_filter</loc>
+    <loc>https://ork-tech.github.io/1.theory/0.algorithm_basic/filter/kalman_filter</loc>
     <lastmod>2026-03-11T19:29:43.015Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/0.algorithm_basic/filter/moving_average_filter</loc>
+    <loc>https://ork-tech.github.io/1.theory/0.algorithm_basic/filter/moving_average_filter</loc>
     <lastmod>2026-03-11T19:29:43.015Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/0.algorithm_basic/parallel_computing/parallel_reduction</loc>
+    <loc>https://ork-tech.github.io/1.theory/0.algorithm_basic/parallel_computing/parallel_reduction</loc>
     <lastmod>2026-03-11T19:29:43.081Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/0.algorithm_basic/search/a_star_review</loc>
+    <loc>https://ork-tech.github.io/1.theory/0.algorithm_basic/search/a_star_review</loc>
     <lastmod>2026-03-11T19:29:43.214Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/0.algorithm_basic/search/search_basic</loc>
+    <loc>https://ork-tech.github.io/1.theory/0.algorithm_basic/search/search_basic</loc>
     <lastmod>2026-03-11T19:29:43.220Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/computer_graphics/collision_detection</loc>
+    <loc>https://ork-tech.github.io/1.theory/computer_graphics/collision_detection</loc>
     <lastmod>2026-03-11T19:29:43.448Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/computer_graphics/collision_detection_overview</loc>
+    <loc>https://ork-tech.github.io/1.theory/computer_graphics/collision_detection_overview</loc>
     <lastmod>2026-03-11T19:29:43.457Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/computer_vision/cv_overview</loc>
+    <loc>https://ork-tech.github.io/1.theory/computer_vision/cv_overview</loc>
     <lastmod>2026-03-11T19:29:43.481Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/computer_vision/feature_n_slam</loc>
+    <loc>https://ork-tech.github.io/1.theory/computer_vision/feature_n_slam</loc>
     <lastmod>2026-03-11T19:29:43.485Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/computer_vision/segmentation</loc>
+    <loc>https://ork-tech.github.io/1.theory/computer_vision/segmentation</loc>
     <lastmod>2026-03-11T19:29:43.488Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/control/control_and_rl</loc>
+    <loc>https://ork-tech.github.io/1.theory/control/control_and_rl</loc>
     <lastmod>2026-03-11T19:29:43.531Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/control/control_basic</loc>
+    <loc>https://ork-tech.github.io/1.theory/control/control_basic</loc>
     <lastmod>2026-03-11T19:29:43.540Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/control/linear_quadratic_regulator</loc>
+    <loc>https://ork-tech.github.io/1.theory/control/linear_quadratic_regulator</loc>
     <lastmod>2026-03-11T19:29:43.548Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/control/mdp</loc>
+    <loc>https://ork-tech.github.io/1.theory/control/mdp</loc>
     <lastmod>2026-03-11T19:29:43.548Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/control/mpc_overview</loc>
+    <loc>https://ork-tech.github.io/1.theory/control/mpc_overview</loc>
     <lastmod>2026-03-11T19:29:43.563Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/control/system_identification</loc>
+    <loc>https://ork-tech.github.io/1.theory/control/system_identification</loc>
     <lastmod>2026-03-11T19:29:43.564Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/control/task-space_control</loc>
+    <loc>https://ork-tech.github.io/1.theory/control/task-space_control</loc>
     <lastmod>2026-03-11T19:29:43.571Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/debug</loc>
+    <loc>https://ork-tech.github.io/1.theory/debug</loc>
     <lastmod>2026-03-11T19:29:42.881Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/learning/0.ml_basic</loc>
+    <loc>https://ork-tech.github.io/1.theory/learning/0.ml_basic</loc>
     <lastmod>2026-03-11T19:29:43.631Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/learning/large_model</loc>
+    <loc>https://ork-tech.github.io/1.theory/learning/large_model</loc>
     <lastmod>2026-03-11T19:29:43.640Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/learning/rl_overview</loc>
+    <loc>https://ork-tech.github.io/1.theory/learning/rl_overview</loc>
     <lastmod>2026-03-11T19:29:43.648Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/math/formal_method/formal_method_overview</loc>
+    <loc>https://ork-tech.github.io/1.theory/math/formal_method/formal_method_overview</loc>
     <lastmod>2026-03-11T19:29:43.715Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/math/game_theory/game_theory_overview</loc>
+    <loc>https://ork-tech.github.io/1.theory/math/game_theory/game_theory_overview</loc>
     <lastmod>2026-03-11T19:29:43.815Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/math/game_theory/stackelberg_game</loc>
+    <loc>https://ork-tech.github.io/1.theory/math/game_theory/stackelberg_game</loc>
     <lastmod>2026-03-11T19:29:43.832Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/math/game_theory/wythoff_game</loc>
+    <loc>https://ork-tech.github.io/1.theory/math/game_theory/wythoff_game</loc>
     <lastmod>2026-03-11T19:29:43.832Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/math/geometry/2d_geometry</loc>
+    <loc>https://ork-tech.github.io/1.theory/math/geometry/2d_geometry</loc>
     <lastmod>2026-03-11T19:29:43.881Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/math/lie_theory</loc>
+    <loc>https://ork-tech.github.io/1.theory/math/lie_theory</loc>
     <lastmod>2026-03-11T19:29:43.668Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/math/manifold</loc>
+    <loc>https://ork-tech.github.io/1.theory/math/manifold</loc>
     <lastmod>2026-03-11T19:29:43.671Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/math/math_overview</loc>
+    <loc>https://ork-tech.github.io/1.theory/math/math_overview</loc>
     <lastmod>2026-03-11T19:29:43.681Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/math/matrix/matrix_overview</loc>
+    <loc>https://ork-tech.github.io/1.theory/math/matrix/matrix_overview</loc>
     <lastmod>2026-03-11T19:29:43.909Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/math/quaternions</loc>
+    <loc>https://ork-tech.github.io/1.theory/math/quaternions</loc>
     <lastmod>2026-03-11T19:29:43.681Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/math/spiral</loc>
+    <loc>https://ork-tech.github.io/1.theory/math/spiral</loc>
     <lastmod>2026-03-11T19:29:43.693Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/math/statistics</loc>
+    <loc>https://ork-tech.github.io/1.theory/math/statistics</loc>
     <lastmod>2026-03-11T19:29:43.700Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/robot_basics/0.kinematics/coordinate</loc>
+    <loc>https://ork-tech.github.io/1.theory/robot_basics/0.kinematics/coordinate</loc>
     <lastmod>2026-03-11T19:29:44.045Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/robot_basics/0.kinematics/dh_param</loc>
+    <loc>https://ork-tech.github.io/1.theory/robot_basics/0.kinematics/dh_param</loc>
     <lastmod>2026-03-11T19:29:44.048Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/robot_basics/0.kinematics/jacobian</loc>
+    <loc>https://ork-tech.github.io/1.theory/robot_basics/0.kinematics/jacobian</loc>
     <lastmod>2026-03-11T19:29:44.048Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/robot_basics/0.kinematics/kinematics_overview</loc>
+    <loc>https://ork-tech.github.io/1.theory/robot_basics/0.kinematics/kinematics_overview</loc>
     <lastmod>2026-03-11T19:29:44.063Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/robot_basics/0.kinematics/plucker_coordinates</loc>
+    <loc>https://ork-tech.github.io/1.theory/robot_basics/0.kinematics/plucker_coordinates</loc>
     <lastmod>2026-03-11T19:29:44.065Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/robot_basics/0.kinematics/poe</loc>
+    <loc>https://ork-tech.github.io/1.theory/robot_basics/0.kinematics/poe</loc>
     <lastmod>2026-03-11T19:29:44.076Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/robot_basics/0.kinematics/real_robot_model</loc>
+    <loc>https://ork-tech.github.io/1.theory/robot_basics/0.kinematics/real_robot_model</loc>
     <lastmod>2026-03-11T19:29:44.082Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/robot_basics/0.robot_theory_overview</loc>
+    <loc>https://ork-tech.github.io/1.theory/robot_basics/0.robot_theory_overview</loc>
     <lastmod>2026-03-11T19:29:44.012Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/robot_basics/1.dynamics/class_1</loc>
+    <loc>https://ork-tech.github.io/1.theory/robot_basics/1.dynamics/class_1</loc>
     <lastmod>2026-03-11T19:29:44.162Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/robot_basics/1.dynamics/class_2</loc>
+    <loc>https://ork-tech.github.io/1.theory/robot_basics/1.dynamics/class_2</loc>
     <lastmod>2026-03-11T19:29:44.169Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/robot_basics/1.dynamics/class_3</loc>
+    <loc>https://ork-tech.github.io/1.theory/robot_basics/1.dynamics/class_3</loc>
     <lastmod>2026-03-11T19:29:44.178Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/robot_basics/1.dynamics/dynamics_cheatsheet</loc>
+    <loc>https://ork-tech.github.io/1.theory/robot_basics/1.dynamics/dynamics_cheatsheet</loc>
     <lastmod>2026-03-11T19:29:44.184Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/robot_basics/1.dynamics/dynamics_overview</loc>
+    <loc>https://ork-tech.github.io/1.theory/robot_basics/1.dynamics/dynamics_overview</loc>
     <lastmod>2026-03-11T19:29:44.190Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/robot_basics/inverse_kinematic</loc>
+    <loc>https://ork-tech.github.io/1.theory/robot_basics/inverse_kinematic</loc>
     <lastmod>2026-03-11T19:29:44.022Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/robot_basics/legged_robot</loc>
+    <loc>https://ork-tech.github.io/1.theory/robot_basics/legged_robot</loc>
     <lastmod>2026-03-11T19:29:44.028Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/robot_basics/tamp/0.tamp_overview</loc>
+    <loc>https://ork-tech.github.io/1.theory/robot_basics/tamp/0.tamp_overview</loc>
     <lastmod>2026-03-11T19:29:44.321Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/robot_basics/tamp/bimanual_mp</loc>
+    <loc>https://ork-tech.github.io/1.theory/robot_basics/tamp/bimanual_mp</loc>
     <lastmod>2026-03-11T19:29:44.332Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/robot_basics/tamp/tamp_representation</loc>
+    <loc>https://ork-tech.github.io/1.theory/robot_basics/tamp/tamp_representation</loc>
     <lastmod>2026-03-11T19:29:44.346Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-17-17.19.51.excalidraw</loc>
+    <loc>https://ork-tech.github.io/1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-17-17.19.51.excalidraw</loc>
     <lastmod>2026-03-11T19:29:44.455Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-09.34.10.excalidraw</loc>
+    <loc>https://ork-tech.github.io/1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-09.34.10.excalidraw</loc>
     <lastmod>2026-03-11T19:29:44.464Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-09.39.41.excalidraw</loc>
+    <loc>https://ork-tech.github.io/1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-09.39.41.excalidraw</loc>
     <lastmod>2026-03-11T19:29:44.469Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-09.39.44.excalidraw</loc>
+    <loc>https://ork-tech.github.io/1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-09.39.44.excalidraw</loc>
     <lastmod>2026-03-11T19:29:44.476Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-09.39.47.excalidraw</loc>
+    <loc>https://ork-tech.github.io/1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-09.39.47.excalidraw</loc>
     <lastmod>2026-03-11T19:29:44.486Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-09.39.49.excalidraw</loc>
+    <loc>https://ork-tech.github.io/1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-09.39.49.excalidraw</loc>
     <lastmod>2026-03-11T19:29:44.497Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-10.01.38.excalidraw</loc>
+    <loc>https://ork-tech.github.io/1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-10.01.38.excalidraw</loc>
     <lastmod>2026-03-11T19:29:44.499Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-10.02.09.excalidraw</loc>
+    <loc>https://ork-tech.github.io/1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-10.02.09.excalidraw</loc>
     <lastmod>2026-03-11T19:29:44.499Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-10.02.14.excalidraw</loc>
+    <loc>https://ork-tech.github.io/1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-10.02.14.excalidraw</loc>
     <lastmod>2026-03-11T19:29:44.515Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-10.05.09.excalidraw</loc>
+    <loc>https://ork-tech.github.io/1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-10.05.09.excalidraw</loc>
     <lastmod>2026-03-11T19:29:44.519Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-10.06.05.excalidraw</loc>
+    <loc>https://ork-tech.github.io/1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-10.06.05.excalidraw</loc>
     <lastmod>2026-03-11T19:29:44.531Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-10.06.32.excalidraw</loc>
+    <loc>https://ork-tech.github.io/1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-10.06.32.excalidraw</loc>
     <lastmod>2026-03-11T19:29:44.532Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-10.07.11.excalidraw</loc>
+    <loc>https://ork-tech.github.io/1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-10.07.11.excalidraw</loc>
     <lastmod>2026-03-11T19:29:44.532Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-10.07.54.excalidraw</loc>
+    <loc>https://ork-tech.github.io/1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-10.07.54.excalidraw</loc>
     <lastmod>2026-03-11T19:29:44.548Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-10.08.31.excalidraw</loc>
+    <loc>https://ork-tech.github.io/1.theory/robot_basics/zz.handwritten/z.Drawing-2022-01-18-10.08.31.excalidraw</loc>
     <lastmod>2026-03-11T19:29:44.554Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/0.application_overview</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/0.application_overview</loc>
     <lastmod>2026-03-11T19:29:44.597Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/actual_robots/robot_list</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/actual_robots/robot_list</loc>
     <lastmod>2026-03-11T19:29:44.614Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/actual_robots/ur_robot/ur_robot</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/actual_robots/ur_robot/ur_robot</loc>
     <lastmod>2026-03-11T19:29:44.629Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/actual_robots/yumi/full_gripper_function_access</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/actual_robots/yumi/full_gripper_function_access</loc>
     <lastmod>2026-03-11T19:29:44.695Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/actual_robots/yumi/pendant_setup</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/actual_robots/yumi/pendant_setup</loc>
     <lastmod>2026-03-11T19:29:44.703Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/actual_robots/yumi/ref</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/actual_robots/yumi/ref</loc>
     <lastmod>2026-03-11T19:29:44.706Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/actual_robots/yumi/ros2_upgrade</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/actual_robots/yumi/ros2_upgrade</loc>
     <lastmod>2026-03-11T19:29:44.718Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/actual_robots/yumi/ros_setup</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/actual_robots/yumi/ros_setup</loc>
     <lastmod>2026-03-11T19:29:44.729Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/actual_robots/yumi/ros_upgrade</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/actual_robots/yumi/ros_upgrade</loc>
     <lastmod>2026-03-11T19:29:44.733Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/actual_robots/yumi/yumi_manual</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/actual_robots/yumi/yumi_manual</loc>
     <lastmod>2026-03-11T19:29:44.733Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/actual_robots/yumi/yumi_programming</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/actual_robots/yumi/yumi_programming</loc>
     <lastmod>2026-03-11T19:29:44.749Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_hardware/actuator</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_hardware/actuator</loc>
     <lastmod>2026-03-11T19:29:44.933Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_hardware/end-effector_tools</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_hardware/end-effector_tools</loc>
     <lastmod>2026-03-11T19:29:44.933Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_hardware/realsense/realsense</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_hardware/realsense/realsense</loc>
     <lastmod>2026-03-11T19:29:44.966Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_hardware/realsense/realsense_ros_wrapper</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_hardware/realsense/realsense_ros_wrapper</loc>
     <lastmod>2026-03-11T19:29:44.972Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_hardware/sensors</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_hardware/sensors</loc>
     <lastmod>2026-03-11T19:29:44.946Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/computer_vision/opencv/opencv_basic</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/computer_vision/opencv/opencv_basic</loc>
     <lastmod>2026-03-11T19:29:45.083Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/computer_vision/opencv/opencv_camera</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/computer_vision/opencv/opencv_camera</loc>
     <lastmod>2026-03-11T19:29:45.095Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/computer_vision/opencv/opencv_color</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/computer_vision/opencv/opencv_color</loc>
     <lastmod>2026-03-11T19:29:45.106Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/computer_vision/opencv/opencv_fiducial_marker</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/computer_vision/opencv/opencv_fiducial_marker</loc>
     <lastmod>2026-03-11T19:29:45.115Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/computer_vision/opencv/opencv_geometry</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/computer_vision/opencv/opencv_geometry</loc>
     <lastmod>2026-03-11T19:29:45.116Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/computer_vision/opencv/opencv_overview</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/computer_vision/opencv/opencv_overview</loc>
     <lastmod>2026-03-11T19:29:45.128Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/computer_vision/opencv/opencv_projection</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/computer_vision/opencv/opencv_projection</loc>
     <lastmod>2026-03-11T19:29:45.132Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/computer_vision/opencv/opencv_similiarity</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/computer_vision/opencv/opencv_similiarity</loc>
     <lastmod>2026-03-11T19:29:45.132Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/computer_vision/opencv/opencv_transform</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/computer_vision/opencv/opencv_transform</loc>
     <lastmod>2026-03-11T19:29:45.146Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/computer_vision/opencv/opencv_visualization</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/computer_vision/opencv/opencv_visualization</loc>
     <lastmod>2026-03-11T19:29:45.149Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/fiducial_marker</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/fiducial_marker</loc>
     <lastmod>2026-03-11T19:29:45.032Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/ik/kdl</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/ik/kdl</loc>
     <lastmod>2026-03-11T19:29:45.199Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/ik/relaxed_ik</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/ik/relaxed_ik</loc>
     <lastmod>2026-03-11T19:29:45.215Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/ik/trac_ik</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/ik/trac_ik</loc>
     <lastmod>2026-03-11T19:29:45.216Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/motion_planner</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/motion_planner</loc>
     <lastmod>2026-03-11T19:29:45.033Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/optimization</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/optimization</loc>
     <lastmod>2026-03-11T19:29:45.043Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/point_cloud/open3d</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/point_cloud/open3d</loc>
     <lastmod>2026-03-11T19:29:45.241Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/point_cloud/pcl</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/point_cloud/pcl</loc>
     <lastmod>2026-03-11T19:29:45.249Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/point_cloud/point_cloud_overview</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/point_cloud/point_cloud_overview</loc>
     <lastmod>2026-03-11T19:29:45.249Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/pose_estimation</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/pose_estimation</loc>
     <lastmod>2026-03-11T19:29:45.053Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/robotics_toolbox_matlab</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/robotics_toolbox_matlab</loc>
     <lastmod>2026-03-11T19:29:45.060Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/ros/compile_kinetic_on_18.04</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/ros/compile_kinetic_on_18.04</loc>
     <lastmod>2026-03-11T19:29:45.275Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/ros/joystick</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/ros/joystick</loc>
     <lastmod>2026-03-11T19:29:45.283Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/ros/moveit</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/ros/moveit</loc>
     <lastmod>2026-03-11T19:29:45.283Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/ros/msg/geometry_msgs</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/ros/msg/geometry_msgs</loc>
     <lastmod>2026-03-11T19:29:45.409Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/ros/msg/ros_message</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/ros/msg/ros_message</loc>
     <lastmod>2026-03-11T19:29:45.416Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/ros/msg/sensor_mgs</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/ros/msg/sensor_mgs</loc>
     <lastmod>2026-03-11T19:29:45.424Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/ros/ros_ar_track_alvar</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/ros/ros_ar_track_alvar</loc>
     <lastmod>2026-03-11T19:29:45.313Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/ros/ros_basic</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/ros/ros_basic</loc>
     <lastmod>2026-03-11T19:29:45.318Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/ros/ros_odom</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/ros/ros_odom</loc>
     <lastmod>2026-03-11T19:29:45.318Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/ros/ros_overview</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/ros/ros_overview</loc>
     <lastmod>2026-03-11T19:29:45.333Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/ros/ros_pack</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/ros/ros_pack</loc>
     <lastmod>2026-03-11T19:29:45.342Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/ros/ros_setup</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/ros/ros_setup</loc>
     <lastmod>2026-03-11T19:29:45.349Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/ros/ros_srv</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/ros/ros_srv</loc>
     <lastmod>2026-03-11T19:29:45.349Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/ros/roslaunch</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/ros/roslaunch</loc>
     <lastmod>2026-03-11T19:29:45.298Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/ros/rosparam</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/ros/rosparam</loc>
     <lastmod>2026-03-11T19:29:45.304Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/ros/rviz</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/ros/rviz</loc>
     <lastmod>2026-03-11T19:29:45.363Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/ros/sdf</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/ros/sdf</loc>
     <lastmod>2026-03-11T19:29:45.369Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/ros/tf</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/ros/tf</loc>
     <lastmod>2026-03-11T19:29:45.374Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/ros/tf2</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/ros/tf2</loc>
     <lastmod>2026-03-11T19:29:45.383Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/ros/urdf</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/ros/urdf</loc>
     <lastmod>2026-03-11T19:29:45.389Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/ros/usb_cam</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/ros/usb_cam</loc>
     <lastmod>2026-03-11T19:29:45.396Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/ros2/upgrade_to_ros2</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/ros2/upgrade_to_ros2</loc>
     <lastmod>2026-03-11T19:29:45.516Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/simulator/gazebo/gazebo_accessories</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/simulator/gazebo/gazebo_accessories</loc>
     <lastmod>2026-03-11T19:29:45.609Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/simulator/gazebo/gazebo_overview</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/simulator/gazebo/gazebo_overview</loc>
     <lastmod>2026-03-11T19:29:45.616Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/simulator/gazebo/gazebo_plugin</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/simulator/gazebo/gazebo_plugin</loc>
     <lastmod>2026-03-11T19:29:45.616Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/simulator/gazebo/gazebo_rl</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/simulator/gazebo/gazebo_rl</loc>
     <lastmod>2026-03-11T19:29:45.633Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/simulator/gazebo/ignition_api</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/simulator/gazebo/ignition_api</loc>
     <lastmod>2026-03-11T19:29:45.633Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/simulator/mujoco</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/simulator/mujoco</loc>
     <lastmod>2026-03-11T19:29:45.556Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/simulator/openai_gym_dev</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/simulator/openai_gym_dev</loc>
     <lastmod>2026-03-11T19:29:45.566Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/simulator/rl_playground</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/simulator/rl_playground</loc>
     <lastmod>2026-03-11T19:29:45.573Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/robotics/robot_software/simulator/simulator_overview</loc>
+    <loc>https://ork-tech.github.io/2.application/robotics/robot_software/simulator/simulator_overview</loc>
     <lastmod>2026-03-11T19:29:45.583Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/source_code_analysis/dqn_for_breakout</loc>
+    <loc>https://ork-tech.github.io/2.application/source_code_analysis/dqn_for_breakout</loc>
     <lastmod>2026-03-11T19:29:45.673Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/source_code_analysis/flappy_bird_mpc</loc>
+    <loc>https://ork-tech.github.io/2.application/source_code_analysis/flappy_bird_mpc</loc>
     <lastmod>2026-03-11T19:29:45.681Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/2.application/source_code_analysis/openai</loc>
+    <loc>https://ork-tech.github.io/2.application/source_code_analysis/openai</loc>
     <lastmod>2026-03-11T19:29:45.683Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/3.hardware/3d_printing/ender-v3</loc>
+    <loc>https://ork-tech.github.io/3.hardware/3d_printing/ender-v3</loc>
     <lastmod>2026-03-11T19:29:45.783Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/3.hardware/3d_printing/fdm_basic</loc>
+    <loc>https://ork-tech.github.io/3.hardware/3d_printing/fdm_basic</loc>
     <lastmod>2026-03-11T19:29:45.783Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/3.hardware/3d_printing/fdm_design_guide</loc>
+    <loc>https://ork-tech.github.io/3.hardware/3d_printing/fdm_design_guide</loc>
     <lastmod>2026-03-11T19:29:45.795Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/3.hardware/3d_printing/fdm_material</loc>
+    <loc>https://ork-tech.github.io/3.hardware/3d_printing/fdm_material</loc>
     <lastmod>2026-03-11T19:29:45.800Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/3.hardware/3d_printing/fdm_nozzle</loc>
+    <loc>https://ork-tech.github.io/3.hardware/3d_printing/fdm_nozzle</loc>
     <lastmod>2026-03-11T19:29:45.804Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/3.hardware/3d_printing/fdm_overview</loc>
+    <loc>https://ork-tech.github.io/3.hardware/3d_printing/fdm_overview</loc>
     <lastmod>2026-03-11T19:29:45.817Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/3.hardware/3d_printing/fdm_transparent_printing</loc>
+    <loc>https://ork-tech.github.io/3.hardware/3d_printing/fdm_transparent_printing</loc>
     <lastmod>2026-03-11T19:29:45.817Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/3.hardware/3d_printing/sla</loc>
+    <loc>https://ork-tech.github.io/3.hardware/3d_printing/sla</loc>
     <lastmod>2026-03-11T19:29:45.836Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/3.hardware/EE/74series</loc>
+    <loc>https://ork-tech.github.io/3.hardware/EE/74series</loc>
     <lastmod>2026-03-11T19:29:45.932Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/3.hardware/EE/battery</loc>
+    <loc>https://ork-tech.github.io/3.hardware/EE/battery</loc>
     <lastmod>2026-03-11T19:29:45.933Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/3.hardware/EE/component</loc>
+    <loc>https://ork-tech.github.io/3.hardware/EE/component</loc>
     <lastmod>2026-03-11T19:29:45.933Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/3.hardware/EE/connector</loc>
+    <loc>https://ork-tech.github.io/3.hardware/EE/connector</loc>
     <lastmod>2026-03-11T19:29:45.948Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/3.hardware/EE/mcu/arduino</loc>
+    <loc>https://ork-tech.github.io/3.hardware/EE/mcu/arduino</loc>
     <lastmod>2026-03-11T19:29:45.983Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/3.hardware/EE/mcu/avr</loc>
+    <loc>https://ork-tech.github.io/3.hardware/EE/mcu/avr</loc>
     <lastmod>2026-03-11T19:29:45.983Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/3.hardware/EE/mcu/ble_module</loc>
+    <loc>https://ork-tech.github.io/3.hardware/EE/mcu/ble_module</loc>
     <lastmod>2026-03-11T19:29:46.000Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/3.hardware/EE/mcu/communication</loc>
+    <loc>https://ork-tech.github.io/3.hardware/EE/mcu/communication</loc>
     <lastmod>2026-03-11T19:29:46.005Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/3.hardware/EE/mcu/esp32</loc>
+    <loc>https://ork-tech.github.io/3.hardware/EE/mcu/esp32</loc>
     <lastmod>2026-03-11T19:29:46.014Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/3.hardware/EE/mcu/mcu_overview</loc>
+    <loc>https://ork-tech.github.io/3.hardware/EE/mcu/mcu_overview</loc>
     <lastmod>2026-03-11T19:29:46.023Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/3.hardware/EE/mcu/stc</loc>
+    <loc>https://ork-tech.github.io/3.hardware/EE/mcu/stc</loc>
     <lastmod>2026-03-11T19:29:46.033Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/3.hardware/EE/mcu/stm32</loc>
+    <loc>https://ork-tech.github.io/3.hardware/EE/mcu/stm32</loc>
     <lastmod>2026-03-11T19:29:46.039Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/3.hardware/EE/module/communication</loc>
+    <loc>https://ork-tech.github.io/3.hardware/EE/module/communication</loc>
     <lastmod>2026-03-11T19:29:46.200Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/3.hardware/EE/module/design_module</loc>
+    <loc>https://ork-tech.github.io/3.hardware/EE/module/design_module</loc>
     <lastmod>2026-03-11T19:29:46.200Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/3.hardware/EE/module/display/0.oled_overview</loc>
+    <loc>https://ork-tech.github.io/3.hardware/EE/module/display/0.oled_overview</loc>
     <lastmod>2026-03-11T19:29:46.250Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/3.hardware/EE/module/display/ch1115</loc>
+    <loc>https://ork-tech.github.io/3.hardware/EE/module/display/ch1115</loc>
     <lastmod>2026-03-11T19:29:46.250Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/3.hardware/EE/module/display/ssd1306</loc>
+    <loc>https://ork-tech.github.io/3.hardware/EE/module/display/ssd1306</loc>
     <lastmod>2026-03-11T19:29:46.265Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/3.hardware/EE/module/display/ssd1312</loc>
+    <loc>https://ork-tech.github.io/3.hardware/EE/module/display/ssd1312</loc>
     <lastmod>2026-03-11T19:29:46.267Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/3.hardware/EE/module/pneumatic</loc>
+    <loc>https://ork-tech.github.io/3.hardware/EE/module/pneumatic</loc>
     <lastmod>2026-03-11T19:29:46.217Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/3.hardware/EE/module/sensors</loc>
+    <loc>https://ork-tech.github.io/3.hardware/EE/module/sensors</loc>
     <lastmod>2026-03-11T19:29:46.232Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/3.hardware/EE/motor</loc>
+    <loc>https://ork-tech.github.io/3.hardware/EE/motor</loc>
     <lastmod>2026-03-11T19:29:45.950Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/3.hardware/EE/pcb_design</loc>
+    <loc>https://ork-tech.github.io/3.hardware/EE/pcb_design</loc>
     <lastmod>2026-03-11T19:29:45.962Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/3.hardware/EE/transistor</loc>
+    <loc>https://ork-tech.github.io/3.hardware/EE/transistor</loc>
     <lastmod>2026-03-11T19:29:45.966Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/3.hardware/cam_n_tracking</loc>
+    <loc>https://ork-tech.github.io/3.hardware/cam_n_tracking</loc>
     <lastmod>2026-03-11T19:29:45.762Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/3.hardware/chemical_etch</loc>
+    <loc>https://ork-tech.github.io/3.hardware/chemical_etch</loc>
     <lastmod>2026-03-11T19:29:45.767Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/3.hardware/mech/aluminum_extrusion</loc>
+    <loc>https://ork-tech.github.io/3.hardware/mech/aluminum_extrusion</loc>
     <lastmod>2026-03-11T19:29:46.617Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/3.hardware/mech/bolt_screw_nut</loc>
+    <loc>https://ork-tech.github.io/3.hardware/mech/bolt_screw_nut</loc>
     <lastmod>2026-03-11T19:29:46.620Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/3.hardware/mech/gear</loc>
+    <loc>https://ork-tech.github.io/3.hardware/mech/gear</loc>
     <lastmod>2026-03-11T19:29:46.629Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/3.hardware/mech/general</loc>
+    <loc>https://ork-tech.github.io/3.hardware/mech/general</loc>
     <lastmod>2026-03-11T19:29:46.634Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/3.hardware/mech/material</loc>
+    <loc>https://ork-tech.github.io/3.hardware/mech/material</loc>
     <lastmod>2026-03-11T19:29:46.634Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/3.hardware/mech/pin</loc>
+    <loc>https://ork-tech.github.io/3.hardware/mech/pin</loc>
     <lastmod>2026-03-11T19:29:46.651Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/3.hardware/mech/shopping</loc>
+    <loc>https://ork-tech.github.io/3.hardware/mech/shopping</loc>
     <lastmod>2026-03-11T19:29:46.651Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/3.hardware/mech/threaded_pipe</loc>
+    <loc>https://ork-tech.github.io/3.hardware/mech/threaded_pipe</loc>
     <lastmod>2026-03-11T19:29:46.664Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/3d_design_tools/Meshmixer</loc>
+    <loc>https://ork-tech.github.io/4.software/3d_design_tools/Meshmixer</loc>
     <lastmod>2026-03-11T19:29:46.883Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/3d_design_tools/solidworks</loc>
+    <loc>https://ork-tech.github.io/4.software/3d_design_tools/solidworks</loc>
     <lastmod>2026-03-11T19:29:46.885Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/audacity</loc>
+    <loc>https://ork-tech.github.io/4.software/audacity</loc>
     <lastmod>2026-03-11T19:29:46.734Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/davinci</loc>
+    <loc>https://ork-tech.github.io/4.software/davinci</loc>
     <lastmod>2026-03-11T19:29:46.750Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/docker</loc>
+    <loc>https://ork-tech.github.io/4.software/docker</loc>
     <lastmod>2026-03-11T19:29:46.750Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/excel</loc>
+    <loc>https://ork-tech.github.io/4.software/excel</loc>
     <lastmod>2026-03-11T19:29:46.765Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/ffmpeg</loc>
+    <loc>https://ork-tech.github.io/4.software/ffmpeg</loc>
     <lastmod>2026-03-11T19:29:46.768Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/git</loc>
+    <loc>https://ork-tech.github.io/4.software/git</loc>
     <lastmod>2026-03-11T19:29:46.775Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/gstreamer</loc>
+    <loc>https://ork-tech.github.io/4.software/gstreamer</loc>
     <lastmod>2026-03-11T19:29:46.784Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/hexo</loc>
+    <loc>https://ork-tech.github.io/4.software/hexo</loc>
     <lastmod>2026-03-11T19:29:46.784Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/krita</loc>
+    <loc>https://ork-tech.github.io/4.software/krita</loc>
     <lastmod>2026-03-11T19:29:46.800Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/macos</loc>
+    <loc>https://ork-tech.github.io/4.software/macos</loc>
     <lastmod>2026-03-11T19:29:46.800Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/midi_file</loc>
+    <loc>https://ork-tech.github.io/4.software/midi_file</loc>
     <lastmod>2026-03-11T19:29:46.817Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/pcb_design_tools/cadance</loc>
+    <loc>https://ork-tech.github.io/4.software/pcb_design_tools/cadance</loc>
     <lastmod>2026-03-11T19:29:46.934Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/pcb_design_tools/kicad</loc>
+    <loc>https://ork-tech.github.io/4.software/pcb_design_tools/kicad</loc>
     <lastmod>2026-03-11T19:29:46.934Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/pcb_design_tools/lc_eda</loc>
+    <loc>https://ork-tech.github.io/4.software/pcb_design_tools/lc_eda</loc>
     <lastmod>2026-03-11T19:29:46.950Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/programming_language/cpp/cpp_basic</loc>
+    <loc>https://ork-tech.github.io/4.software/programming_language/cpp/cpp_basic</loc>
     <lastmod>2026-03-11T19:29:46.984Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/programming_language/cpp/cpp_overview</loc>
+    <loc>https://ork-tech.github.io/4.software/programming_language/cpp/cpp_overview</loc>
     <lastmod>2026-03-11T19:29:46.996Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/programming_language/cpp/makefile</loc>
+    <loc>https://ork-tech.github.io/4.software/programming_language/cpp/makefile</loc>
     <lastmod>2026-03-11T19:29:47.001Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/programming_language/cpp/vs_code_crossplatform</loc>
+    <loc>https://ork-tech.github.io/4.software/programming_language/cpp/vs_code_crossplatform</loc>
     <lastmod>2026-03-11T19:29:47.013Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/programming_language/gpu_programming_overview</loc>
+    <loc>https://ork-tech.github.io/4.software/programming_language/gpu_programming_overview</loc>
     <lastmod>2026-03-11T19:29:46.967Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/programming_language/python/00.python_basic</loc>
+    <loc>https://ork-tech.github.io/4.software/programming_language/python/00.python_basic</loc>
     <lastmod>2026-03-11T19:29:47.034Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/programming_language/python/01.python_class</loc>
+    <loc>https://ork-tech.github.io/4.software/programming_language/python/01.python_class</loc>
     <lastmod>2026-03-11T19:29:47.034Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/programming_language/python/02.python_lib</loc>
+    <loc>https://ork-tech.github.io/4.software/programming_language/python/02.python_lib</loc>
     <lastmod>2026-03-11T19:29:47.049Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/programming_language/python/09.python_debug</loc>
+    <loc>https://ork-tech.github.io/4.software/programming_language/python/09.python_debug</loc>
     <lastmod>2026-03-11T19:29:47.056Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/programming_language/python/10.numpy</loc>
+    <loc>https://ork-tech.github.io/4.software/programming_language/python/10.numpy</loc>
     <lastmod>2026-03-11T19:29:47.067Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/programming_language/python/11.matplotlib</loc>
+    <loc>https://ork-tech.github.io/4.software/programming_language/python/11.matplotlib</loc>
     <lastmod>2026-03-11T19:29:47.072Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/programming_language/python/igraph</loc>
+    <loc>https://ork-tech.github.io/4.software/programming_language/python/igraph</loc>
     <lastmod>2026-03-11T19:29:47.081Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/programming_language/python/plotly</loc>
+    <loc>https://ork-tech.github.io/4.software/programming_language/python/plotly</loc>
     <lastmod>2026-03-11T19:29:47.084Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/programming_language/python/py_executable</loc>
+    <loc>https://ork-tech.github.io/4.software/programming_language/python/py_executable</loc>
     <lastmod>2026-03-11T19:29:47.117Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/programming_language/python/py_transforms3d</loc>
+    <loc>https://ork-tech.github.io/4.software/programming_language/python/py_transforms3d</loc>
     <lastmod>2026-03-11T19:29:47.117Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/programming_language/python/py_xml</loc>
+    <loc>https://ork-tech.github.io/4.software/programming_language/python/py_xml</loc>
     <lastmod>2026-03-11T19:29:47.133Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/programming_language/python/pybox2d</loc>
+    <loc>https://ork-tech.github.io/4.software/programming_language/python/pybox2d</loc>
     <lastmod>2026-03-11T19:29:47.088Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/programming_language/python/pyppeteer</loc>
+    <loc>https://ork-tech.github.io/4.software/programming_language/python/pyppeteer</loc>
     <lastmod>2026-03-11T19:29:47.101Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/programming_language/python/pyqt5</loc>
+    <loc>https://ork-tech.github.io/4.software/programming_language/python/pyqt5</loc>
     <lastmod>2026-03-11T19:29:47.101Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/programming_language/python/scipy</loc>
+    <loc>https://ork-tech.github.io/4.software/programming_language/python/scipy</loc>
     <lastmod>2026-03-11T19:29:47.134Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/programming_language/python/shapely</loc>
+    <loc>https://ork-tech.github.io/4.software/programming_language/python/shapely</loc>
     <lastmod>2026-03-11T19:29:47.150Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/programming_language/python/sklearn</loc>
+    <loc>https://ork-tech.github.io/4.software/programming_language/python/sklearn</loc>
     <lastmod>2026-03-11T19:29:47.151Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/robotics_control_platform</loc>
+    <loc>https://ork-tech.github.io/4.software/robotics_control_platform</loc>
     <lastmod>2026-03-11T19:29:46.820Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/software_list</loc>
+    <loc>https://ork-tech.github.io/4.software/software_list</loc>
     <lastmod>2026-03-11T19:29:46.834Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/text_tools_paper-writing/0.paper_writing_tools</loc>
+    <loc>https://ork-tech.github.io/4.software/text_tools_paper-writing/0.paper_writing_tools</loc>
     <lastmod>2026-03-11T19:29:47.301Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/text_tools_paper-writing/draw_io</loc>
+    <loc>https://ork-tech.github.io/4.software/text_tools_paper-writing/draw_io</loc>
     <lastmod>2026-03-11T19:29:47.309Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/text_tools_paper-writing/graphviz</loc>
+    <loc>https://ork-tech.github.io/4.software/text_tools_paper-writing/graphviz</loc>
     <lastmod>2026-03-11T19:29:47.317Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/text_tools_paper-writing/imagemagick</loc>
+    <loc>https://ork-tech.github.io/4.software/text_tools_paper-writing/imagemagick</loc>
     <lastmod>2026-03-11T19:29:47.317Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/text_tools_paper-writing/latex/latex_algorithm</loc>
+    <loc>https://ork-tech.github.io/4.software/text_tools_paper-writing/latex/latex_algorithm</loc>
     <lastmod>2026-03-11T19:29:47.384Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/text_tools_paper-writing/latex/latex_basic</loc>
+    <loc>https://ork-tech.github.io/4.software/text_tools_paper-writing/latex/latex_basic</loc>
     <lastmod>2026-03-11T19:29:47.384Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/text_tools_paper-writing/latex/latex_figure</loc>
+    <loc>https://ork-tech.github.io/4.software/text_tools_paper-writing/latex/latex_figure</loc>
     <lastmod>2026-03-11T19:29:47.397Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/text_tools_paper-writing/latex/latex_math</loc>
+    <loc>https://ork-tech.github.io/4.software/text_tools_paper-writing/latex/latex_math</loc>
     <lastmod>2026-03-11T19:29:47.400Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/text_tools_paper-writing/latex/latex_table</loc>
+    <loc>https://ork-tech.github.io/4.software/text_tools_paper-writing/latex/latex_table</loc>
     <lastmod>2026-03-11T19:29:47.412Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/text_tools_paper-writing/mermaid</loc>
+    <loc>https://ork-tech.github.io/4.software/text_tools_paper-writing/mermaid</loc>
     <lastmod>2026-03-11T19:29:47.334Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/text_tools_paper-writing/obsidian</loc>
+    <loc>https://ork-tech.github.io/4.software/text_tools_paper-writing/obsidian</loc>
     <lastmod>2026-03-11T19:29:47.337Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/text_tools_paper-writing/sketch_lib</loc>
+    <loc>https://ork-tech.github.io/4.software/text_tools_paper-writing/sketch_lib</loc>
     <lastmod>2026-03-11T19:29:47.350Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/text_tools_paper-writing/vnote</loc>
+    <loc>https://ork-tech.github.io/4.software/text_tools_paper-writing/vnote</loc>
     <lastmod>2026-03-11T19:29:47.350Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/text_tools_paper-writing/word_math</loc>
+    <loc>https://ork-tech.github.io/4.software/text_tools_paper-writing/word_math</loc>
     <lastmod>2026-03-11T19:29:47.363Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/text_tools_paper-writing/zotero</loc>
+    <loc>https://ork-tech.github.io/4.software/text_tools_paper-writing/zotero</loc>
     <lastmod>2026-03-11T19:29:47.367Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/ubuntu</loc>
+    <loc>https://ork-tech.github.io/4.software/ubuntu</loc>
     <lastmod>2026-03-11T19:29:46.836Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/unity/left_hand_to_quaternion</loc>
+    <loc>https://ork-tech.github.io/4.software/unity/left_hand_to_quaternion</loc>
     <lastmod>2026-03-11T19:29:47.484Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/unity/unity</loc>
+    <loc>https://ork-tech.github.io/4.software/unity/unity</loc>
     <lastmod>2026-03-11T19:29:47.493Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/vs_code</loc>
+    <loc>https://ork-tech.github.io/4.software/vs_code</loc>
     <lastmod>2026-03-11T19:29:46.851Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/4.software/windows</loc>
+    <loc>https://ork-tech.github.io/4.software/windows</loc>
     <lastmod>2026-03-11T19:29:46.863Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/5.research_note/conference</loc>
+    <loc>https://ork-tech.github.io/5.research_note/conference</loc>
     <lastmod>2026-03-11T19:29:47.631Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/5.research_note/labs_and-people</loc>
+    <loc>https://ork-tech.github.io/5.research_note/labs_and-people</loc>
     <lastmod>2026-03-11T19:29:47.637Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/5.research_note/methodology/00.basic</loc>
+    <loc>https://ork-tech.github.io/5.research_note/methodology/00.basic</loc>
     <lastmod>2026-03-11T19:29:47.665Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/5.research_note/methodology/01.study</loc>
+    <loc>https://ork-tech.github.io/5.research_note/methodology/01.study</loc>
     <lastmod>2026-03-11T19:29:47.667Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/5.research_note/methodology/02.general_research</loc>
+    <loc>https://ork-tech.github.io/5.research_note/methodology/02.general_research</loc>
     <lastmod>2026-03-11T19:29:47.678Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/5.research_note/methodology/03.robot_design_concept</loc>
+    <loc>https://ork-tech.github.io/5.research_note/methodology/03.robot_design_concept</loc>
     <lastmod>2026-03-11T19:29:47.685Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/5.research_note/methodology/10.meeting</loc>
+    <loc>https://ork-tech.github.io/5.research_note/methodology/10.meeting</loc>
     <lastmod>2026-03-11T19:29:47.698Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/5.research_note/methodology/20.reading</loc>
+    <loc>https://ork-tech.github.io/5.research_note/methodology/20.reading</loc>
     <lastmod>2026-03-11T19:29:47.702Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/5.research_note/methodology/30.writing</loc>
+    <loc>https://ork-tech.github.io/5.research_note/methodology/30.writing</loc>
     <lastmod>2026-03-11T19:29:47.718Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/5.research_note/methodology/31.figures</loc>
+    <loc>https://ork-tech.github.io/5.research_note/methodology/31.figures</loc>
     <lastmod>2026-03-11T19:29:47.718Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/5.research_note/methodology/31.post_on_arxiv</loc>
+    <loc>https://ork-tech.github.io/5.research_note/methodology/31.post_on_arxiv</loc>
     <lastmod>2026-03-11T19:29:47.733Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/5.research_note/methodology/35.thesis</loc>
+    <loc>https://ork-tech.github.io/5.research_note/methodology/35.thesis</loc>
     <lastmod>2026-03-11T19:29:47.735Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/5.research_note/methodology/40.presentation_n_slides</loc>
+    <loc>https://ork-tech.github.io/5.research_note/methodology/40.presentation_n_slides</loc>
     <lastmod>2026-03-11T19:29:47.748Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/5.research_note/methodology/42.poster</loc>
+    <loc>https://ork-tech.github.io/5.research_note/methodology/42.poster</loc>
     <lastmod>2026-03-11T19:29:47.751Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/5.research_note/methodology/50.video</loc>
+    <loc>https://ork-tech.github.io/5.research_note/methodology/50.video</loc>
     <lastmod>2026-03-11T19:29:47.764Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/5.research_note/methodology/60.response_n_review</loc>
+    <loc>https://ork-tech.github.io/5.research_note/methodology/60.response_n_review</loc>
     <lastmod>2026-03-11T19:29:47.772Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/5.research_note/methodology/jean-luc_doumont</loc>
+    <loc>https://ork-tech.github.io/5.research_note/methodology/jean-luc_doumont</loc>
     <lastmod>2026-03-11T19:29:47.779Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/5.research_note/methodology/website</loc>
+    <loc>https://ork-tech.github.io/5.research_note/methodology/website</loc>
     <lastmod>2026-03-11T19:29:47.784Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/5.research_note/methodology/writing_example/10.coil_paper</loc>
+    <loc>https://ork-tech.github.io/5.research_note/methodology/writing_example/10.coil_paper</loc>
     <lastmod>2026-03-11T19:29:47.817Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/5.research_note/methodology/writing_example/10.gpu_dp_paper</loc>
+    <loc>https://ork-tech.github.io/5.research_note/methodology/writing_example/10.gpu_dp_paper</loc>
     <lastmod>2026-03-11T19:29:47.818Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/5.research_note/methodology/writing_example/20.review_01</loc>
+    <loc>https://ork-tech.github.io/5.research_note/methodology/writing_example/20.review_01</loc>
     <lastmod>2026-03-11T19:29:47.840Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/5.research_note/methodology/wrtting4ieee/ieee_general</loc>
+    <loc>https://ork-tech.github.io/5.research_note/methodology/wrtting4ieee/ieee_general</loc>
     <lastmod>2026-03-11T19:29:47.868Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/5.research_note/methodology/wrtting4ieee/ral_writing</loc>
+    <loc>https://ork-tech.github.io/5.research_note/methodology/wrtting4ieee/ral_writing</loc>
     <lastmod>2026-03-11T19:29:47.899Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/5.research_note/methodology/wrtting4ieee/writing_reference</loc>
+    <loc>https://ork-tech.github.io/5.research_note/methodology/wrtting4ieee/writing_reference</loc>
     <lastmod>2026-03-11T19:29:47.915Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/5.research_note/robot_conf_n_trans</loc>
+    <loc>https://ork-tech.github.io/5.research_note/robot_conf_n_trans</loc>
     <lastmod>2026-03-11T19:29:47.637Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/5.research_note/teaching</loc>
+    <loc>https://ork-tech.github.io/5.research_note/teaching</loc>
     <lastmod>2026-03-11T19:29:47.650Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/6.hobby/rc/edge_tx</loc>
+    <loc>https://ork-tech.github.io/6.hobby/rc/edge_tx</loc>
     <lastmod>2026-03-11T19:29:48.001Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/6.hobby/rc/quad_debug</loc>
+    <loc>https://ork-tech.github.io/6.hobby/rc/quad_debug</loc>
     <lastmod>2026-03-11T19:29:48.029Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/6.hobby/rc/quadcopter_overview</loc>
+    <loc>https://ork-tech.github.io/6.hobby/rc/quadcopter_overview</loc>
     <lastmod>2026-03-11T19:29:48.020Z</lastmod>
   </url><url>
-    <loc>https://zhyma.github.io/</loc>
+    <loc>https://ork-tech.github.io/</loc>
     <lastmod>2026-03-11T19:29:48.045Z</lastmod>
   </url></urlset>
